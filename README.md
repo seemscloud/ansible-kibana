@@ -26,7 +26,7 @@
 ---
 
 ```bash
-ansible-playbook playbooks/eitt.yaml \
+ansible-playbook playbooks/general.yaml \
   --inventory inventories/hosts.yaml \
   --tags kibana-spaces-run
 ```
