@@ -1,5 +1,5 @@
-- name: "Load Local Resource"
-  include_tasks: load.yaml
+- name: "AGENT POLICY: Load Local Resource"
+  include_tasks: ap-load.yaml
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug
@@ -8,8 +8,8 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "Get Remote Resources"
-  include_tasks: get.yaml
+- name: "AGENT POLICY: Get Remote Resources"
+  include_tasks: ap-get.yaml
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug
@@ -18,8 +18,8 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "Setup Resources"
-  include_tasks: setup.yaml
+- name: "AGENT POLICY: Setup Resources"
+  include_tasks: ap-setup.yaml
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug
@@ -28,37 +28,37 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "Delete Resources"
-  include_tasks: delete.yaml
+- name: "AGENT POLICY: Delete Resources"
+  include_tasks: ap-delete.yaml
   tags:
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "Create Resources"
-  include_tasks: create.yaml
+- name: "AGENT POLICY: Create Resources"
+  include_tasks: ap-create.yaml
   tags:
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "Update Resources"
-  include_tasks: update.yaml
+- name: "AGENT POLICY: Update Resources"
+  include_tasks: ap-update.yaml
   tags:
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "INTEGRATIONS: "
+- name: "AGENT POLICY: INTEGRATIONS: "
   include_tasks: integration/main.yaml
   with_items:
-    - "{{ resources_to_create }}"
-    - "{{ resources_to_update }}"
+    - "{{ ap_resources_to_update }}"
+    - "{{ ap_resources_to_create }}"
   loop_control:
-     loop_var: policy_name
+    loop_var: policy_name
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug

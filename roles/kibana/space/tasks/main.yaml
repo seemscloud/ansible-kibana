@@ -64,7 +64,7 @@
     - "{{ resources_to_create }}"
     - "{{ resources_to_update }}"
   loop_control:
-     loop_var: space_name
+    loop_var: space_name
   tags:
     - kibana-spaces-run
     - kibana-spaces-debug
@@ -79,9 +79,24 @@
     - "{{ resources_to_create }}"
     - "{{ resources_to_update }}"
   loop_control:
-     loop_var: space_name
+    loop_var: space_name
   tags:
     - kibana-settings-run
     - kibana-settings-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "AGENT POLICIES + INTEGRATIONS: "
+  include_tasks: agent-policies/main.yaml
+  with_items:
+    - "{{ resources_to_create }}"
+    - "{{ resources_to_update }}"
+  loop_control:
+    loop_var: space_name
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-integrations-run
+    - kibana-integrations-debug
     - kibana-run-all
     - kibana-debug-all

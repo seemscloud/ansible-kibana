@@ -1,9 +1,9 @@
 ---
 - name: "INTEGRATION: DELETE: Request"
-  register: deleted_resources
+  register: int_deleted_resources
   uri:
     method: POST
-    url: "{{ kibana_endpoint }}/api/fleet/package_policies/delete"
+    url: "{{ kibana_endpoint }}/s/{{ space_name }}/api/fleet/package_policies/delete"
     status_code: [ 200 ]
     body_format: json
     return_content: no
@@ -14,7 +14,7 @@
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
   with_items:
-    - "{{ resources_to_delete }}"
+    - "{{ int_resources_to_delete }}"
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug

@@ -1,20 +1,20 @@
 ---
-- name: "UPDATE: Request"
-  register: updated_resources
+- name: "AGENT POLICY: CREATE: Request"
+  register: ap_created_resources
   uri:
-    method: PUT
-    url: "{{ kibana_endpoint }}/api/fleet/agent_policies/{{ item }}"
+    method: POST
+    url: "{{ kibana_endpoint }}/api/fleet/agent_policies"
     status_code: [ 200 ]
     body_format: json
     return_content: no
     validate_certs: no
     timeout: 300
-    body: "{{ kibana.agent_policies[item].settings }}"
+    body: "{{ kibana.spaces[space_name].agent_policies[item].settings | combine({'id': item}) }}"
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
   with_items:
-    - "{{ resources_to_update }}"
+    - "{{ ap_resources_to_create }}"
   tags:
     - kibana-agent-policies-run
     - kibana-agent-policies-debug

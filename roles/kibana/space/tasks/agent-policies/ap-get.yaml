@@ -1,9 +1,9 @@
 ---
-- name: "GET: Request"
-  register: fetched_resources
+- name: "AGENT POLICY: GET: Request"
+  register: ap_fetched_resources
   uri:
     method: GET
-    url: "{{ kibana_endpoint }}/api/fleet/agent_policies?perPage=500"
+    url: "{{ kibana_endpoint }}/s/{{ space_name }}/api/fleet/agent_policies?perPage=500"
     status_code: [ 200 ]
     body_format: json
     return_content: no
@@ -18,18 +18,18 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "GET: DEBUG: Request"
+- name: "AGENT POLICY: GET: DEBUG: Request"
   debug:
-    msg: "{{ fetched_resources.json }}"
-  when: fetched_resources.json is defined
+    msg: "{{ ap_fetched_resources.json }}"
+  when: ap_fetched_resources.json is defined
   tags:
     - kibana-integrations-debug
     - kibana-agent-policies-debug
     - kibana-debug-all
 
-- name: "GET: Setup Empty Array"
+- name: "AGENT POLICY: GET: Setup Empty Array"
   set_fact:
-    fetched_resources_names: [ ]
+    ap_fetched_resources_names: [ ]
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug
@@ -38,11 +38,11 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "GET: Parse Names"
+- name: "AGENT POLICY: GET: Parse Names"
   set_fact:
-    fetched_resources_names: "{{ fetched_resources_names + [item.id] | default([])}}"
-  with_items: "{{ fetched_resources.json['items'] }}"
-  when: fetched_resources.json['items'] is defined
+    ap_fetched_resources_names: "{{ ap_fetched_resources_names + [item.id] | default([])}}"
+  with_items: "{{ ap_fetched_resources.json['items'] }}"
+  when: ap_fetched_resources.json['items'] is defined
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug
@@ -51,9 +51,9 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "GET: DEBUG: Parse Names"
+- name: "AGENT POLICY: GET: DEBUG: Parse Names"
   debug:
-    msg: "{{ fetched_resources_names }}"
+    msg: "{{ ap_fetched_resources_names }}"
   tags:
     - kibana-integrations-debug
     - kibana-agent-policies-debug

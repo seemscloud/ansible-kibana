@@ -1,0 +1,37 @@
+---
+- name: "AGENT POLICY: SETUP: Difference / Intersect Resources"
+  set_fact:
+    ap_resources_to_create: "{{ ap_resources_names | difference(ap_fetched_resources_names) | list }}"
+    ap_resources_to_update: "{{ ap_resources_names | intersect(ap_fetched_resources_names) | list }}"
+    ap_resources_to_delete: "{{ ap_fetched_resources_names | difference(ap_resources_names) | list }}"
+  tags:
+    - kibana-integrations-run
+    - kibana-integrations-debug
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "AGENT POLICY: SETUP: Resources to Create"
+  debug:
+    msg: "{{ ap_resources_to_create }}"
+  tags:
+    - kibana-integrations-debug
+    - kibana-agent-policies-debug
+    - kibana-debug-all
+
+- name: "AGENT POLICY: SETUP: Resources to Update"
+  debug:
+    msg: "{{ ap_resources_to_update }}"
+  tags:
+    - kibana-integrations-debug
+    - kibana-agent-policies-debug
+    - kibana-debug-all
+
+- name: "AGENT POLICY: SETUP: Resources to Delete"
+  debug:
+    msg: "{{ ap_resources_to_delete }}"
+  tags:
+    - kibana-integrations-debug
+    - kibana-agent-policies-debug
+    - kibana-debug-all

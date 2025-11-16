@@ -29,15 +29,6 @@
         - kibana-debug-all
         - kibana-run-all
     - include_role:
-        name: ../roles/kibana/agent-policy
-      tags:
-        - kibana-integrations-run
-        - kibana-integrations-debug
-        - kibana-agent-policies-run
-        - kibana-agent-policies-debug
-        - kibana-debug-all
-        - kibana-run-all
-    - include_role:
         name: ../roles/kibana/fleet-outputs
       tags:
         - kibana-fleet-outputs-run

@@ -1,5 +1,5 @@
 ---
-- name: "LOAD: Load Definitions"
+- name: "AGENT POLICY: LOAD: Load Definitions"
   include_vars:
     file: "{{ resource_definitions_path }}"
   tags:
@@ -10,7 +10,7 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "LOAD: DEBUG: Load Definitions"
+- name: "AGENT POLICY: LOAD: DEBUG: Load Definitions"
   debug:
     msg: "{{ kibana.agent_policies }}"
   when: kibana.agent_policies is defined
@@ -19,9 +19,9 @@
     - kibana-agent-policies-debug
     - kibana-debug-all
 
-- name: "LOAD: Setup Empty Array"
+- name: "AGENT POLICY: LOAD: Setup Empty Array"
   set_fact:
-    resources_names: [ ]
+    ap_resources_names: [ ]
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug
@@ -30,10 +30,12 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "LOAD: Parse Names"
+- name: "AGENT POLICY: LOAD: Parse Names"
   set_fact:
-    resources_names: "{{ kibana.agent_policies.keys() | default([]) }}"
-  when: kibana.agent_policies | length > 0
+    ap_resources_names: "{{ item.keys() | default([]) }}"
+  when: kibana.spaces[space_name].agent_policies is defined and kibana.spaces[space_name].agent_policies | length > 0
+  with_items:
+    - "{{ kibana.spaces[space_name].agent_policies }}"
   tags:
     - kibana-integrations-run
     - kibana-integrations-debug
@@ -42,9 +44,9 @@
     - kibana-run-all
     - kibana-debug-all
 
-- name: "LOAD: DEBUG: Parse Names"
+- name: "AGENT POLICY: LOAD: DEBUG: Parse Names"
   debug:
-    msg: "{{ resources_names }}"
+    msg: "{{ ap_resources_names }}"
   tags:
     - kibana-integrations-debug
     - kibana-agent-policies-debug
