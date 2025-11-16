@@ -1,9 +1,4 @@
 init_password: 321P4ssw0rd123
 
 kibana:
-  users:
-    lab-alpha:
-      full_name: Lab Alpha
-      email: ""
-      roles:
-        - "custom-editor"
+  users: {}
