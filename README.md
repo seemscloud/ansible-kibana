@@ -2,7 +2,7 @@
 
 ## Tags
 
-| Area               | Category          | Run                            | Debug                           |
+| Area               | Scope             | Run                            | Debug                           |
 |--------------------|-------------------|--------------------------------|---------------------------------|
 | Kibana Core        | Spaces            | kibana-spaces-run              | kibana-spaces-debug             |
 |                    | Data Views        | kibana-data-views-run          | kibana-data-views-debug         |
