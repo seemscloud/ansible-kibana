@@ -1,0 +1,13 @@
+init_password: katana
+
+kibana:
+  users:
+    #####################################
+    #
+    #     Alpha
+    #
+    alpha:
+      full_name: Alpha
+      email: ""
+      roles:
+        - "alpha"

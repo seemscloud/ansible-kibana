@@ -1,0 +1,32 @@
+---
+- debug:
+    msg: "{{ kibana.fleet_outputs[item] | combine({'id': item}) }}"
+  with_items:
+    - "{{ resources_to_create }}"
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "CREATE: Request"
+  register: created_resources
+  uri:
+    method: POST
+    url: "{{ kibana_endpoint }}/api/fleet/outputs"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    body: "{{ kibana.fleet_outputs[item] | combine({'id': item}) }}"
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+      kbn-xsrf: true
+      x-elastic-internal-origin: Kibana
+  with_items:
+    - "{{ resources_to_create }}"
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all

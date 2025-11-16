@@ -1,0 +1,35 @@
+anachors:
+  kibana:
+    teamsEditor: &teamEditor
+      observabilityCases: [ "all" ]
+      uptime: [ "all" ]
+      apm: [ "all" ]
+      infrastructure: [ "all" ]
+      visualize: [ "all" ]
+      maps: [ "all" ]
+      canvas: [ "all" ]
+      dashboard: [ "all" ]
+      discover: [ "all" ]
+      savedObjectsTagging: [ "all" ]
+      logs: [ "all" ]
+      indexPatterns: [ "all" ]
+
+kibana:
+  roles:
+    #####################################
+    #
+    #     Alpha
+    #
+    alpha:
+      elasticsearch:
+        cluster: [ ]
+        indices:
+          - names:
+              - "logs-*"
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: [ ]
+      kibana:
+        - base: [ ]
+          feature: *teamEditor
+          spaces: [ "alpha" ]

@@ -1,0 +1,33 @@
+---
+- name: "UPDATE: Debug"
+  debug:
+    msg: "{{ kibana.fleet_outputs[item] }}"
+  with_items:
+    - "{{ resources_to_update }}"
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "UPDATE: Request"
+  register: updated_resources
+  uri:
+    method: PUT
+    url: "{{ kibana_endpoint }}/api/fleet/outputs/{{ item }}"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    body: "{{ kibana.fleet_outputs[item] }}"
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+      kbn-xsrf: true
+      x-elastic-internal-origin: Kibana
+  with_items:
+    - "{{ resources_to_update }}"
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all

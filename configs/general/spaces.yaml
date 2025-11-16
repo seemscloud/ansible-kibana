@@ -1,0 +1,46 @@
+kibana:
+  spaces:
+    ###############################################################################################################
+    #
+    #     Default
+    #
+    default:
+      space:
+        name: Default
+        description: "Default"
+        initials: D
+        color: "#000000"
+        disabledFeatures: [ ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views:
+        logs:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "logs-*-default"
+        trash:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "logs-*-trash"
+    #####################################
+    #
+    #     Spaces
+    #
+    alpha:
+      space:
+        name: "Alpha"
+        description: "Alpha"
+        initials: AL
+        color: "#CD3CA2"
+        disabledFeatures: [ ]
+        imageUrl: ""
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views:
+        logs:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "logs-*"

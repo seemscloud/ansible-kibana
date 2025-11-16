@@ -1,0 +1,15 @@
+config_env: general
+
+elastic_details:
+  proto: https
+  host: elastic.eitt.trainings.psem.io
+  port: 443
+
+kibana_details:
+  proto: https
+  host: kibana.eitt.trainings.psem.io
+  port: 443
+  api_key: cVo3emlab0JqWnVEdFlPR19pTG46M2VWM3daaGthS2U0cnVzSzhZcmsxUQ==
+
+kibana_endpoint: "{{ kibana_details.proto }}://{{ kibana_details.host }}:{{ kibana_details.port }}"
+elastic_endpoint: "{{ elastic_details.proto }}://{{ elastic_details.host }}:{{ elastic_details.port }}"
