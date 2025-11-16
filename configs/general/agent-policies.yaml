@@ -154,7 +154,7 @@ kibana:
         advanced_settings:
           agent_logging_to_files: false
       integrations:
-        Fleet Server:
+        fleet-server:
           description: Fleet Server
           namespace: default
           enabled: true
@@ -178,7 +178,7 @@ kibana:
         advanced_settings:
           agent_logging_to_files: false
       integrations:
-        APM:
+        apm:
           description: APM
           namespace: dfeault
           enabled: true

@@ -22,6 +22,7 @@
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
+      x-elastic-internal-origin: Kibana
   when: (resources_data | default({})) | length > 0
   tags:
     - kibana-settings-run

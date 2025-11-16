@@ -2,12 +2,8 @@ init_password: katana
 
 kibana:
   users:
-    #####################################
-    #
-    #     Alpha
-    #
-    alpha:
-      full_name: Alpha
+    lab-alpha:
+      full_name: Lab Alpha
       email: ""
       roles:
-        - "alpha"
+        - "custom-editor"

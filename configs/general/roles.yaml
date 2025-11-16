@@ -1,35 +1,69 @@
 anachors:
   kibana:
-    teamsEditor: &teamEditor
-      observabilityCases: [ "all" ]
+    teamsEditor: &customEditor
+      all: [ "all" ]
       uptime: [ "all" ]
       apm: [ "all" ]
       infrastructure: [ "all" ]
-      visualize: [ "all" ]
-      maps: [ "all" ]
+      visualize_v2: [ "all" ]
+      savedQueryManagement: [ "all" ]
+      maps_v2: [ "all" ]
       canvas: [ "all" ]
-      dashboard: [ "all" ]
-      discover: [ "all" ]
+      dashboard_v2: [ "all" ]
+      discover_v2: [ "all" ]
       savedObjectsTagging: [ "all" ]
       logs: [ "all" ]
       indexPatterns: [ "all" ]
+      advancedSettings: [ "all" ]
+      dev_tools: [ "all" ]
+      streams: [ "all" ]
+      fleetv2: [ "all" ]
+      manageReporting: [ "all" ]
+      stackAlerts: [ "all" ]
+      maintenanceWindow: [ "all" ]
+      rulesSettings: [ "all" ]
+      aiAssistantManagementSelection: [ "all" ]
+      generalCasesV3: [ "all" ]
+      osquery: [ "all" ]
+      actions: [ "all" ]
+      savedObjectsManagement: [ "all" ]
+      filesSharedImage: [ "all" ]
+      filesManagement: [ "all" ]
+      fleet: [ "all" ]
+      dataQuality: [ "all" ]
+      securitySolutionSiemMigrations: [ "all" ]
+      securitySolutionAttackDiscovery: [ "all" ]
+      securitySolutionAssistant: [ "all" ]
+      securitySolutionNotes: [ "all" ]
+      securitySolutionTimeline: [ "all" ]
+      securitySolutionCasesV3: [ "all" ]
+      siemV4: [ "all" ]
+      slo: [ "all" ]
+      observabilityAIAssistant: [ "all" ]
+      enterpriseSearchAnalytics: [ "all" ]
+      enterpriseSearchApplications: [ "all" ]
+      searchInferenceEndpoints: [ "all" ]
+      searchPlayground: [ "all" ]
+      enterpriseSearch: [ "all" ]
+      searchQueryRules: [ "all" ]
+      searchSynonyms: [ "all" ]
+      ml: [ "all" ]
+      graph: [ "all" ]
+      agentBuilder: [ "all" ]
+
 
 kibana:
   roles:
-    #####################################
-    #
-    #     Alpha
-    #
-    alpha:
+    custom-editor:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "all" ]
         indices:
           - names:
-              - "logs-*"
-            privileges: [ "read", "view_index_metadata" ]
+              - "*"
+            privileges: [ "all" ]
             allow_restricted_indices: false
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *teamEditor
-          spaces: [ "alpha" ]
+          feature: *customEditor
+          spaces: [ "*" ]
