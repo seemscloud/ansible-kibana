@@ -4,17 +4,24 @@
 
 ### Permissions / Spaces
 
-| Users              | Roles              | Space               | Data Views              | Settings              |
-|--------------------|--------------------|---------------------|-------------------------|-----------------------|
-| kibana-users-run   | kibana-roles-run   | kibana-spaces-run   | kibana-data-views-run   | kibana-settings-run   |
-| kibana-users-debug | kibana-roles-debug | kibana-spaces-debug | kibana-data-views-debug | kibana-settings-debug |
+| Space               | Data Views              | Settings              |
+|---------------------|-------------------------|-----------------------|
+| kibana-spaces-run   | kibana-data-views-run   | kibana-settings-run   |
+| kibana-spaces-debug | kibana-data-views-debug | kibana-settings-debug |
 
-### APM
+### Users
 
-| Agent Policies              | Integrations              |
-|-----------------------------|---------------------------|
-| kibana-agent-policies-run   | kibana-integrations-run   |
-| kibana-agent-policies-debug | kibana-integrations-debug |
+| Users              | Roles              |
+|--------------------|--------------------|
+| kibana-users-run   | kibana-roles-run   |
+| kibana-users-debug | kibana-roles-debug |
+
+### Fleet
+
+| Agent Policies              | Integrations              | Fleet Outputs              |
+|-----------------------------|---------------------------|----------------------------|
+| kibana-agent-policies-run   | kibana-integrations-run   | kibana-fleet-outputs-run   |
+| kibana-agent-policies-debug | kibana-integrations-debug | kibana-fleet-outputs-debug |
 
 ### Run all
 
