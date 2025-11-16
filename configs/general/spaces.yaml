@@ -7,7 +7,27 @@ kibana:
     default:
       space:
         name: Default
-        description: "Default"
+        description: Default
+        initials: D
+        color: "#000000"
+        disabledFeatures: [ ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views:
+        logs:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "logs-*-default"
+        trash:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "logs-*-trash"
+    alpha:
+      space:
+        name: Alpha
+        description: Alpha
         initials: D
         color: "#000000"
         disabledFeatures: [ ]

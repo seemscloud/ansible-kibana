@@ -149,6 +149,7 @@ kibana:
         name: Fleet Server
         description: Fleet Server
         namespace: default
+        space_ids: [ "default" ]
         monitoring_enabled: [ ]
         unenroll_timeout: 900
         advanced_settings:
@@ -168,11 +169,12 @@ kibana:
             name: fleet_server
             title: Fleet Server
             version: 1.6.0
-    agent-alpha:
+    agent:
       settings:
         name: Agent
         description: Alpha
         namespace: alpha
+        space_ids: [ "default" ]
         monitoring_enabled: [ ]
         unenroll_timeout: 900
         advanced_settings:
@@ -180,7 +182,7 @@ kibana:
       integrations:
         apm:
           description: APM
-          namespace: dfeault
+          namespace: default
           enabled: true
           inputs:
             - type: apm
