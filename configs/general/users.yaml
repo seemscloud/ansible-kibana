@@ -1,4 +1,124 @@
 init_password: 321P4ssw0rd123
 
 kibana:
-  users: {}
+  users:
+    lab-alpha:
+      full_name: Lab Alpha
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-beta:
+      full_name: Lab Beta
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-gamma:
+      full_name: Lab Gamma
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-delta:
+      full_name: Lab Delta
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-epsilon:
+      full_name: Lab Epsilon
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-zeta:
+      full_name: Lab Zeta
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-eta:
+      full_name: Lab Eta
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-theta:
+      full_name: Lab Theta
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-iota:
+      full_name: Lab Iota
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-kappa:
+      full_name: Lab Kappa
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-lambda:
+      full_name: Lab Lambda
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-mu:
+      full_name: Lab Mu
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-nu:
+      full_name: Lab Nu
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-xi:
+      full_name: Lab Xi
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-omicron:
+      full_name: Lab Omicron
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-pi:
+      full_name: Lab Pi
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-rho:
+      full_name: Lab Rho
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-sigma:
+      full_name: Lab Sigma
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-tau:
+      full_name: Lab Tau
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-upsilon:
+      full_name: Lab Upsilon
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-phi:
+      full_name: Lab Phi
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-chi:
+      full_name: Lab Chi
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-psi:
+      full_name: Lab Psi
+      email: ""
+      roles:
+        - "lab-editor"
+    lab-omega:
+      full_name: Lab Omega
+      email: ""
+      roles:
+        - "lab-editor"

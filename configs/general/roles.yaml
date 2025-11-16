@@ -1,6 +1,6 @@
 anachors:
   kibana:
-    teamsEditor: &customEditor
+    teamsEditor: &labEditor
       all: [ "all" ]
       uptime: [ "all" ]
       apm: [ "all" ]
@@ -54,16 +54,15 @@ anachors:
 
 kibana:
   roles:
-    custom-editor:
+    lab-editor:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names:
-              - "*"
+          - names: [ "*" ]
             privileges: [ "all" ]
             allow_restricted_indices: false
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *customEditor
+          feature: *labEditor
           spaces: [ "*" ]
