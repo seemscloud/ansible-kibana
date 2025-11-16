@@ -2,33 +2,20 @@
 
 ## Tags
 
-### Permissions / Spaces
-
-| Space               | Data Views              | Settings              |
-|---------------------|-------------------------|-----------------------|
-| kibana-spaces-run   | kibana-data-views-run   | kibana-settings-run   |
-| kibana-spaces-debug | kibana-data-views-debug | kibana-settings-debug |
-
-### Users
-
-| Users              | Roles              |
-|--------------------|--------------------|
-| kibana-users-run   | kibana-roles-run   |
-| kibana-users-debug | kibana-roles-debug |
-
-### Fleet
-
-| Agent Policies              | Integrations              | Fleet Outputs              |
-|-----------------------------|---------------------------|----------------------------|
-| kibana-agent-policies-run   | kibana-integrations-run   | kibana-fleet-outputs-run   |
-| kibana-agent-policies-debug | kibana-integrations-debug | kibana-fleet-outputs-debug |
-
-### Run all
-
-| Name             |
-|------------------|
-| kibana-run-all   |
-| kibana-debug-all |
+| Area               | Category          | Run                            | Debug                           |
+|--------------------|-------------------|--------------------------------|---------------------------------|
+| Kibana Core        | Spaces            | kibana-spaces-run              | kibana-spaces-debug             |
+|                    | Data Views        | kibana-data-views-run          | kibana-data-views-debug         |
+|                    | Settings          | kibana-settings-run            | kibana-settings-debug           |
+| ------------------ | ----------------- | ------------------------------ | ------------------------------- |
+| Identity           | Users             | kibana-users-run               | kibana-users-debug              |
+|                    | Roles             | kibana-roles-run               | kibana-roles-debug              |
+| ------------------ | ----------------- | ------------------------------ | ------------------------------- |
+| Fleet              | Agent Policies    | kibana-agent-policies-run      | kibana-agent-policies-debug     |
+|                    | Integrations      | kibana-integrations-run        | kibana-integrations-debug       |
+|                    | Fleet Outputs     | kibana-fleet-outputs-run       | kibana-fleet-outputs-debug      |
+| ------------------ | ----------------- | ------------------------------ | ------------------------------- |
+| All                | All               | kibana-run-all                 | kibana-debug-all                |
 
 ---
 
