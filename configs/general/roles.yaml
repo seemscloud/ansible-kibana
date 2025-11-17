@@ -1,6 +1,6 @@
 anachors:
   kibana:
-    teamsEditor: &labEditor
+    labEditor: &labEditor
       all: [ "all" ]
       uptime: [ "all" ]
       apm: [ "all" ]
@@ -16,7 +16,6 @@ anachors:
       indexPatterns: [ "all" ]
       advancedSettings: [ "all" ]
       dev_tools: [ "all" ]
-      streams: [ "all" ]
       fleetv2: [ "all" ]
       manageReporting: [ "all" ]
       stackAlerts: [ "all" ]
@@ -53,15 +52,386 @@ anachors:
 
 kibana:
   roles:
-    lab-editor:
+    lab-alpha:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: []
         indices:
-          - names: [ "*" ]
-            privileges: [ "all" ]
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
             allow_restricted_indices: false
-        run_as: [ ]
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
       kibana:
-        - base: [ ]
+        - base: []
           feature: *labEditor
-          spaces: [ "*" ]
+          spaces: [ "lab-alpha" ]
+
+    lab-beta:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-beta" ]
+
+    lab-gamma:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-gamma" ]
+
+    lab-delta:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-delta" ]
+
+    lab-epsilon:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-epsilon" ]
+
+    lab-zeta:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-zeta" ]
+
+    lab-eta:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-eta" ]
+
+    lab-theta:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-theta" ]
+
+    lab-iota:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-iota" ]
+
+    lab-kappa:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-kappa" ]
+
+    lab-lambda:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-lambda" ]
+
+    lab-mu:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-mu" ]
+
+    lab-nu:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-nu" ]
+
+    lab-xi:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-xi" ]
+
+    lab-omicron:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-omicron" ]
+
+    lab-pi:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-pi" ]
+
+    lab-rho:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-rho" ]
+
+    lab-sigma:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-sigma" ]
+
+    lab-tau:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-tau" ]
+
+    lab-upsilon:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-upsilon" ]
+
+    lab-phi:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-phi" ]
+
+    lab-chi:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-chi" ]
+
+    lab-psi:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-psi" ]
+
+    lab-omega:
+      elasticsearch:
+        cluster: []
+        indices:
+          - names: [ "traces-*", "logs-*", "metrics-*", "synthetics-*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+          - names: [ ".slo-observability.*" ]
+            privileges: [ "read", "view_index_metadata" ]
+            allow_restricted_indices: false
+        run_as: []
+      kibana:
+        - base: []
+          feature: *labEditor
+          spaces: [ "lab-omega" ]

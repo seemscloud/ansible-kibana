@@ -1,5 +1,11 @@
 defaults:
   kibana:
+    data_views:
+      default: &data_views_default
+        logs:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "logs-*"
     integrations:
       fleet_server:
         vars: &integrations_fleet_server_vars
@@ -150,7 +156,7 @@ kibana:
         description: Default
         initials: D
         color: "#000000"
-        disabledFeatures: [ ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -215,23 +221,388 @@ kibana:
                 name: apm
                 title: Elastic APM
                 version: 9.2.1
-    alpha:
+
+    lab-alpha:
       space:
-        name: Alpha
-        description: Alpha
-        initials: D
-        color: "#000000"
-        disabledFeatures: [ ]
+        name: Lab Alpha
+        description: Lab Alpha
+        initials: AA
+        color: "#39FF14"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
         hideAnnouncements: null
-      data_views:
-        logs:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "logs-*-default"
-        trash:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "logs-*-trash"
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-beta:
+      space:
+        name: Lab Beta
+        description: Lab Beta
+        initials: BA
+        color: "#14FFE1"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-gamma:
+      space:
+        name: Lab Gamma
+        description: Lab Gamma
+        initials: GA
+        color: "#1476FF"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-delta:
+      space:
+        name: Lab Delta
+        description: Lab Delta
+        initials: DA
+        color: "#8E14FF"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-epsilon:
+      space:
+        name: Lab Epsilon
+        description: Lab Epsilon
+        initials: EN
+        color: "#FF14E8"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-zeta:
+      space:
+        name: Lab Zeta
+        description: Lab Zeta
+        initials: ZA
+        color: "#FF1476"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-eta:
+      space:
+        name: Lab Eta
+        description: Lab Eta
+        initials: EA
+        color: "#FF3914"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-theta:
+      space:
+        name: Lab Theta
+        description: Lab Theta
+        initials: TA
+        color: "#FFA114"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-iota:
+      space:
+        name: Lab Iota
+        description: Lab Iota
+        initials: IA
+        color: "#E1FF14"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-kappa:
+      space:
+        name: Lab Kappa
+        description: Lab Kappa
+        initials: KA
+        color: "#76FF14"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-lambda:
+      space:
+        name: Lab Lambda
+        description: Lab Lambda
+        initials: LA
+        color: "#14FF76"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-mu:
+      space:
+        name: Lab Mu
+        description: Lab Mu
+        initials: MU
+        color: "#14FFA1"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-nu:
+      space:
+        name: Lab Nu
+        description: Lab Nu
+        initials: NU
+        color: "#14E1FF"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-xi:
+      space:
+        name: Lab Xi
+        description: Lab Xi
+        initials: XI
+        color: "#7614FF"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-omicron:
+      space:
+        name: Lab Omicron
+        description: Lab Omicron
+        initials: "ON"
+        color: "#E114FF"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-pi:
+      space:
+        name: Lab Pi
+        description: Lab Pi
+        initials: PI
+        color: "#FF7614"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-rho:
+      space:
+        name: Lab Rho
+        description: Lab Rho
+        initials: RO
+        color: "#FFE114"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-sigma:
+      space:
+        name: Lab Sigma
+        description: Lab Sigma
+        initials: SA
+        color: "#A1FF14"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-tau:
+      space:
+        name: Lab Tau
+        description: Lab Tau
+        initials: TU
+        color: "#14FF39"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-upsilon:
+      space:
+        name: Lab Upsilon
+        description: Lab Upsilon
+        initials: UN
+        color: "#14FFA1"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-phi:
+      space:
+        name: Lab Phi
+        description: Lab Phi
+        initials: FI
+        color: "#3914FF"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-chi:
+      space:
+        name: Lab Chi
+        description: Lab Chi
+        initials: CI
+        color: "#00FF7F"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-psi:
+      space:
+        name: Lab Psi
+        description: Lab Psi
+        initials: PS
+        color: "#DC143C"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
+
+    lab-omega:
+      space:
+        name: Lab Omega
+        description: Lab Omega
+        initials: OA
+        color: "#4169FF"
+        disabledFeatures:
+          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
+            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        imageUrl: ''
+      settings:
+        "doc_table:highlight": false
+        hideAnnouncements: null
+      data_views: *data_views_default
+      agent_policies: { }
