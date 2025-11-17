@@ -66,8 +66,6 @@
   loop_control:
     loop_var: space_name
   tags:
-    - kibana-spaces-run
-    - kibana-spaces-debug
     - kibana-data-views-run
     - kibana-data-views-debug
     - kibana-run-all
