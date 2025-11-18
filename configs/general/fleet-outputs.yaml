@@ -16,9 +16,9 @@ kibana:
         certificate: ''
         certificate_authorities: [ ]
     fleet-default-output:
-      name: "Fleet Default (DO NOT USE)"
+      name: "Fleet Default Output (DO NOT USE)"
       is_default: false
-      is_default_monitoring: true
+      is_default_monitoring: false
       type: elasticsearch
       hosts:
         - http://localhost:9200
