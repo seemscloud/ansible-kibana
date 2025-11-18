@@ -19,3 +19,5 @@
     - kibana-fleet-outputs-debug
     - kibana-run-all
     - kibana-debug-all
+  async: 30
+  poll: 0

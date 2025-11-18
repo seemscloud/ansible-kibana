@@ -15,6 +15,20 @@ kibana:
       ssl:
         certificate: ''
         certificate_authorities: [ ]
+    fleet-default-output:
+      name: "Fleet Default (dont use)"
+      is_default: false
+      is_default_monitoring: true
+      type: elasticsearch
+      hosts:
+        - http://localhost:9200
+      preset: balanced
+      config_yaml: ''
+      ca_trusted_fingerprint: ''
+      write_to_logs_streams: false
+      ssl:
+        certificate: ''
+        certificate_authorities: [ ]
     kafka:
       name: Kafka
       type: elasticsearch

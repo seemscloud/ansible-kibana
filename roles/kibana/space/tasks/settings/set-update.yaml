@@ -29,6 +29,9 @@
     - kibana-settings-debug
     - kibana-run-all
     - kibana-debug-all
+  async: 30
+  poll: 0
+
 
 - set_fact:
     settings_payload:
