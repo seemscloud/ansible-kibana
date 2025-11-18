@@ -16,7 +16,7 @@ kibana:
         certificate: ''
         certificate_authorities: [ ]
     fleet-default-output:
-      name: "Fleet Default (dont use)"
+      name: "Fleet Default (DO NOT USE)"
       is_default: false
       is_default_monitoring: true
       type: elasticsearch
