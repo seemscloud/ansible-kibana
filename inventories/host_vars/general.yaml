@@ -9,7 +9,7 @@ kibana_details:
   proto: https
   host: kibana.eitt.trainings.psem.io
   port: 443
-  api_key: cVo3emlab0JqWnVEdFlPR19pTG46M2VWM3daaGthS2U0cnVzSzhZcmsxUQ==
+  api_key: WG9oUmxKb0JqeTM3TDFidmtDMjE6UTJoamhPLVdqVkxrc3pjejlRblBxUQ==
 
 kibana_endpoint: "{{ kibana_details.proto }}://{{ kibana_details.host }}:{{ kibana_details.port }}"
 elastic_endpoint: "{{ elastic_details.proto }}://{{ elastic_details.host }}:{{ elastic_details.port }}"
