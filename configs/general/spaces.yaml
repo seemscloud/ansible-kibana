@@ -200,7 +200,7 @@ kibana:
           settings:
             name: Agent
             description: Alpha
-            namespace: alpha
+            namespace: default
             space_ids: [ "default" ]
             monitoring_enabled: [ ]
             unenroll_timeout: 900
@@ -236,7 +236,32 @@ kibana:
         "doc_table:highlight": false
         hideAnnouncements: null
       data_views: *data_views_default
-      agent_policies: { }
+      agent_policies:
+        agent:
+          settings:
+            name: Lab Alpha
+            description: Lab Alpha
+            namespace: alpha
+            space_ids: [ "lab-alpha" ]
+            monitoring_enabled: [ ]
+            unenroll_timeout: 900
+            advanced_settings:
+              agent_logging_to_files: false
+          integrations:
+            apm:
+              description: APM
+              namespace: default
+              enabled: true
+              inputs:
+                - type: apm
+                  policy_template: apmserver
+                  enabled: true
+                  streams: [ ]
+                  vars: *integrations_apm_vars
+              package:
+                name: apm
+                title: Elastic APM
+                version: 9.2.1
 
     lab-beta:
       space:
