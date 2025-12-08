@@ -37,7 +37,7 @@
 
 - name: "DATA VIEWS: GET: Parse Names (Space: {{ space_name }})"
   set_fact:
-    fetched_resources_names: "{{ fetched_resources_names | default([]) + [{'name': item.name, 'id': item.id}] }}"
+    fetched_resources_names: "{{ fetched_resources_names | default([]) + [{'name': item.id, 'id': item.id}] }}"
   with_items: "{{ fetched_resources.json.data_view }}"
   when: fetched_resources.json.data_view is defined
   tags:

@@ -2,10 +2,14 @@ defaults:
   kibana:
     data_views:
       default: &data_views_default
-        logs:
+        logs-generic-generator:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "logs-*"
+          title: "logs-generic-generator"
+        apm:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "traces-*"
     integrations:
       fleet_server:
         vars: &integrations_fleet_server_vars
@@ -228,9 +232,7 @@ kibana:
         description: Lab Alpha
         initials: AA
         color: "#39FF14"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -269,9 +271,7 @@ kibana:
         description: Lab Beta
         initials: BA
         color: "#14FFE1"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -285,9 +285,7 @@ kibana:
         description: Lab Gamma
         initials: GA
         color: "#1476FF"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -301,9 +299,7 @@ kibana:
         description: Lab Delta
         initials: DA
         color: "#8E14FF"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -317,9 +313,7 @@ kibana:
         description: Lab Epsilon
         initials: EN
         color: "#FF14E8"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -333,9 +327,7 @@ kibana:
         description: Lab Zeta
         initials: ZA
         color: "#FF1476"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -349,9 +341,7 @@ kibana:
         description: Lab Eta
         initials: EA
         color: "#FF3914"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -365,9 +355,7 @@ kibana:
         description: Lab Theta
         initials: TA
         color: "#FFA114"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -381,9 +369,7 @@ kibana:
         description: Lab Iota
         initials: IA
         color: "#E1FF14"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -397,9 +383,7 @@ kibana:
         description: Lab Kappa
         initials: KA
         color: "#76FF14"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -413,9 +397,7 @@ kibana:
         description: Lab Lambda
         initials: LA
         color: "#14FF76"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -429,9 +411,7 @@ kibana:
         description: Lab Mu
         initials: MU
         color: "#14FFA1"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -445,9 +425,7 @@ kibana:
         description: Lab Nu
         initials: NU
         color: "#14E1FF"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -461,9 +439,7 @@ kibana:
         description: Lab Xi
         initials: XI
         color: "#7614FF"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -477,9 +453,7 @@ kibana:
         description: Lab Omicron
         initials: "ON"
         color: "#E114FF"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -493,9 +467,7 @@ kibana:
         description: Lab Pi
         initials: PI
         color: "#FF7614"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -509,9 +481,7 @@ kibana:
         description: Lab Rho
         initials: RO
         color: "#FFE114"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -525,9 +495,7 @@ kibana:
         description: Lab Sigma
         initials: SA
         color: "#A1FF14"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -541,9 +509,7 @@ kibana:
         description: Lab Tau
         initials: TU
         color: "#14FF39"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -557,9 +523,7 @@ kibana:
         description: Lab Upsilon
         initials: UN
         color: "#14FFA1"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -573,9 +537,7 @@ kibana:
         description: Lab Phi
         initials: FI
         color: "#3914FF"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -589,9 +551,7 @@ kibana:
         description: Lab Chi
         initials: CI
         color: "#00FF7F"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -606,9 +566,7 @@ kibana:
         description: Lab Psi
         initials: PS
         color: "#DC143C"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
@@ -622,9 +580,7 @@ kibana:
         description: Lab Omega
         initials: OA
         color: "#4169FF"
-        disabledFeatures:
-          [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch",
-            "searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
         imageUrl: ''
       settings:
         "doc_table:highlight": false
