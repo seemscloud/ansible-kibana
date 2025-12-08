@@ -114,15 +114,7 @@ kibana:
         disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
       settings: *settings_lab
       default_data_view: all
-      data_views:
-        all:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "*"
-        trash:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "*"
+      data_views: *data_views_lab
       agent_policies: {}
 
     lab-alpha:
