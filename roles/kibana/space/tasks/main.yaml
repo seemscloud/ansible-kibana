@@ -60,7 +60,7 @@
 
 - name: "DATA VIEWS: Define target spaces"
   set_fact:
-    target_spaces: "{{ (resources_to_create + resources_to_update) | unique }}"
+    target_spaces: "{{ (kibana_spaces_target if (kibana_spaces_target | length) > 0 else (resources_to_create + resources_to_update) | unique) }}"
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug

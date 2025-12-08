@@ -1,1 +1,7 @@
 resource_definitions_path: "../{{ config_dir }}/{{ config_env }}/spaces.yaml"
+
+# Optional list of spaces to process. When empty (default), the role
+# uses all spaces from the config diff (resources_to_create + resources_to_update).
+# Example override:
+#   -e "kibana_spaces_target=['lab-eta','lab-kappa']"
+kibana_spaces_target: []
