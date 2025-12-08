@@ -55,6 +55,15 @@ anachors:
         - "agentBuilder"
         - "maintenanceWindow"
         - "osquery"
+        - "streams"
+        - "filesManagement"
+        - "filesSharedImage"
+        - "savedObjectsManagement"
+        - "savedQueryManagement"
+        - "actions"
+        - "stackAlerts"
+        - "rulesSettings"
+        - "fleet"
 
 kibana:
   spaces:
