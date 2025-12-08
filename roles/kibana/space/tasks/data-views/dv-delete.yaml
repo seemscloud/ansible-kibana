@@ -30,6 +30,7 @@
   retries: 30
   delay: 1
   with_items: "{{ deleted_resources.results }}"
+  changed_when: item.changed | default(true)
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug

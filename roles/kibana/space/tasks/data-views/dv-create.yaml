@@ -22,6 +22,7 @@
     - kibana-debug-all
   async: 30
   poll: 0
+  changed_when: false
 
 - name: "DATA VIEWS: CREATE: Wait for Request"
   async_status:
@@ -31,6 +32,7 @@
   retries: 30
   delay: 1
   with_items: "{{ created_resources.results }}"
+  changed_when: item.changed | default(true)
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug

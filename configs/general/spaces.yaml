@@ -2,14 +2,18 @@ defaults:
   kibana:
     data_views:
       default: &data_views_default
-        logs-generic-generator:
+        generic-logs-apm:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "logs-generic-generator"
-        apm:
+          title: "traces-apm-*"
+        generic-traces-apm:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "traces-*"
+          title: "traces-apm-*"
+        generic-metrics-apm:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "metrics-apm-*"
     integrations:
       fleet_server:
         vars: &integrations_fleet_server_vars

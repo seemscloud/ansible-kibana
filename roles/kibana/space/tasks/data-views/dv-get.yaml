@@ -13,6 +13,7 @@
   register: fetched_resources_raw
   async: 30
   poll: 0
+  changed_when: false
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
@@ -27,6 +28,7 @@
   retries: 30
   delay: 1
   with_items: "{{ fetched_resources_raw.results }}"
+  changed_when: false
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
