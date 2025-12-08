@@ -1,0 +1,25 @@
+---
+- name: "DATA VIEWS: DEFAULT: Set default data view per space"
+  uri:
+    method: POST
+    url: "{{ kibana_endpoint }}/s/{{ item }}/api/data_views/default"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    timeout: 300
+    body:
+      data_view_id: "{{ (kibana.spaces[item].default_data_view | default('')) ~ '-' ~ item }}"
+      force: true
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+      kbn-xsrf: true
+  with_items: "{{ target_spaces }}"
+  when: (kibana.spaces[item].default_data_view | default(None)) is not none
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+

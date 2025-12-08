@@ -37,3 +37,11 @@
     - kibana-data-views-debug
     - kibana-run-all
     - kibana-debug-all
+
+- name: "DATA VIEWS: Set Default Data View"
+  include_tasks: dv-default.yaml
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all

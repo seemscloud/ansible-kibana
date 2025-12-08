@@ -76,6 +76,7 @@ kibana:
         color: "#000000"
         disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
       settings: *settings_lab
+      default_data_view: all
       data_views:
         all:
           timeFieldName: "@timestamp"
@@ -96,6 +97,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: {}
 
     lab-beta:
@@ -107,6 +109,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-gamma:
@@ -118,6 +121,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-delta:
@@ -129,6 +133,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-epsilon:
@@ -140,6 +145,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-zeta:
@@ -151,6 +157,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-eta:
@@ -162,6 +169,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-theta:
@@ -173,6 +181,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-iota:
@@ -184,6 +193,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-kappa:
@@ -195,6 +205,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-lambda:
@@ -206,6 +217,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-mu:
@@ -217,6 +229,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-nu:
@@ -228,6 +241,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-xi:
@@ -239,6 +253,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-omicron:
@@ -250,6 +265,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-pi:
@@ -261,6 +277,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-rho:
@@ -272,6 +289,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-sigma:
@@ -283,6 +301,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-tau:
@@ -294,6 +313,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-upsilon:
@@ -305,6 +325,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-phi:
@@ -316,6 +337,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-chi:
@@ -328,6 +350,7 @@ kibana:
       settings: *settings_lab
 
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-psi:
@@ -339,6 +362,7 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
 
     lab-omega:
@@ -350,4 +374,5 @@ kibana:
         disabledFeatures: *spaces_disabled_features_lab
       settings: *settings_lab
       data_views: *data_views_lab
+      default_data_view: generic-logs
       agent_policies: { }
