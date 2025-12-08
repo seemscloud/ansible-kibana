@@ -64,6 +64,7 @@ anachors:
         - "stackAlerts"
         - "rulesSettings"
         - "fleet"
+        - "advancedSettings"
 
 kibana:
   spaces:
