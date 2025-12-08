@@ -1,22 +1,59 @@
 anachors:
   data_views:
     lab: &data_views_lab
-      generic-logs:
+      logs-all:
         timeFieldName: "@timestamp"
         typeMeta: { }
         title: "logs-*"
-      generic-traces:
+      traces-all:
         timeFieldName: "@timestamp"
         typeMeta: { }
         title: "traces-*"
-      generic-metrics:
+      metrics-all:
         timeFieldName: "@timestamp"
         typeMeta: { }
         title: "metrics-*"
-      generic-synthetics:
+      synthetics-all:
         timeFieldName: "@timestamp"
         typeMeta: { }
         title: "synthetics-*"
+      logs-generator-all:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-*"
+      logs-generator-frontend:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-frontend"
+      logs-generator-backend:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-backend"
+      logs-generator-database:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-database"
+      logs-generator-cache:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-cache"
+      logs-generator-queue:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-queue"
+      logs-generator-worker:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-worker"
+      logs-generator-auth:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-auth"
+      logs-generator-infra:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-generator-infra"
+
   settings:
     lab: &settings_lab
       "doc_table:highlight": false
