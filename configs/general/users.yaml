@@ -3,98 +3,74 @@ init_password: 321P4ssw0rd123
 kibana:
   users:
     lab-alpha:
-      full_name: Lab Alpha
-      email: ""
+      full_name: "Alice Walker"
       roles: [ "lab-alpha" ]
     lab-beta:
-      full_name: Lab Beta
-      email: ""
+      full_name: "Brian Carter"
       roles: [ "lab-beta" ]
     lab-gamma:
-      full_name: Lab Gamma
-      email: ""
+      full_name: "Chloe Anderson"
       roles: [ "lab-gamma" ]
     lab-delta:
-      full_name: Lab Delta
-      email: ""
+      full_name: "Daniel Brooks"
       roles: [ "lab-delta" ]
     lab-epsilon:
-      full_name: Lab Epsilon
-      email: ""
+      full_name: "Emma Collins"
       roles: [ "lab-epsilon" ]
     lab-zeta:
-      full_name: Lab Zeta
-      email: ""
+      full_name: "Frank Harris"
       roles: [ "lab-zeta" ]
     lab-eta:
-      full_name: Lab Eta
-      email: ""
+      full_name: "Grace Miller"
       roles: [ "lab-eta" ]
     lab-theta:
-      full_name: Lab Theta
-      email: ""
+      full_name: "Henry Turner"
       roles: [ "lab-theta" ]
     lab-iota:
-      full_name: Lab Iota
-      email: ""
+      full_name: "Isabella Reed"
       roles: [ "lab-iota" ]
     lab-kappa:
-      full_name: Lab Kappa
-      email: ""
+      full_name: "Jack Morgan"
       roles: [ "lab-kappa" ]
     lab-lambda:
-      full_name: Lab Lambda
-      email: ""
+      full_name: "Karen Murphy"
       roles: [ "lab-lambda" ]
     lab-mu:
-      full_name: Lab Mu
-      email: ""
+      full_name: "Liam Foster"
       roles: [ "lab-mu" ]
     lab-nu:
-      full_name: Lab Nu
-      email: ""
+      full_name: "Mia Powell"
       roles: [ "lab-nu" ]
     lab-xi:
-      full_name: Lab Xi
-      email: ""
+      full_name: "Noah Simmons"
       roles: [ "lab-xi" ]
     lab-omicron:
-      full_name: Lab Omicron
-      email: ""
+      full_name: "Olivia Hayes"
       roles: [ "lab-omicron" ]
     lab-pi:
-      full_name: Lab Pi
-      email: ""
+      full_name: "Peter Ramirez"
       roles: [ "lab-pi" ]
     lab-rho:
-      full_name: Lab Rho
-      email: ""
+      full_name: "Quinn Parker"
       roles: [ "lab-rho" ]
     lab-sigma:
-      full_name: Lab Sigma
-      email: ""
+      full_name: "Ryan Cooper"
       roles: [ "lab-sigma" ]
     lab-tau:
-      full_name: Lab Tau
-      email: ""
+      full_name: "Sophia Bennett"
       roles: [ "lab-tau" ]
     lab-upsilon:
-      full_name: Lab Upsilon
-      email: ""
+      full_name: "Thomas Rivera"
       roles: [ "lab-upsilon" ]
     lab-phi:
-      full_name: Lab Phi
-      email: ""
+      full_name: "Uma Jenkins"
       roles: [ "lab-phi" ]
     lab-chi:
-      full_name: Lab Chi
-      email: ""
+      full_name: "Victor Lewis"
       roles: [ "lab-chi" ]
     lab-psi:
-      full_name: Lab Psi
-      email: ""
+      full_name: "Will Scott"
       roles: [ "lab-psi" ]
     lab-omega:
-      full_name: Lab Omega
-      email: ""
+      full_name: "Zoe Barnes"
       roles: [ "lab-omega" ]

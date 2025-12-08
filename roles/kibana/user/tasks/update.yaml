@@ -8,7 +8,7 @@
     body_format: json
     return_content: no
     validate_certs: no
-    body: "{{ kibana.users[item] | combine({'username': item}) }}"
+    body: "{{ {'email': ''} | combine(kibana.users[item]) | combine({'username': item}) }}"
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true

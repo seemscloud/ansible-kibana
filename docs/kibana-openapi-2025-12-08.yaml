@@ -84587,7 +84587,6 @@ components:
         color: null
         initials: MK
         disabledFeatures: []
-        imageUrl: ''
         solution: es
     update_space_request:
       summary: Update a marketing space
@@ -84599,7 +84598,6 @@ components:
         color: null
         initials: MK
         disabledFeatures: []
-        imageUrl: ''
   parameters:
     APM_UI_elastic_api_version:
       description: The version of the API to use

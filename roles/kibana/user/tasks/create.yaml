@@ -1,6 +1,5 @@
----
 - debug:
-    msg: "{{ kibana.users[item] | combine({'username': item}, {'password': init_password}) }}"
+    msg: "{{ {'email': ''} | combine(kibana.users[item]) | combine({'username': item}, {'password': init_password}) }}"
   with_items:
     - "{{ resources_to_create }}"
   tags:
@@ -18,7 +17,7 @@
     body_format: json
     return_content: no
     validate_certs: no
-    body: "{{ kibana.users[item] | combine({'username': item}, {'password': init_password}) }}"
+    body: "{{ {'email': ''} | combine(kibana.users[item]) | combine({'username': item}, {'password': init_password}) }}"
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true

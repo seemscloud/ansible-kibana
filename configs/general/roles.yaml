@@ -1,6 +1,6 @@
 anachors:
-  kibana:
-    labEditor: &labEditor
+  kibana_features:
+    lab: &kibana_features_lab
       all: [ "all" ]
       uptime: [ "all" ]
       apm: [ "all" ]
@@ -54,7 +54,7 @@ kibana:
   roles:
     lab-alpha:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -65,12 +65,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-alpha" ]
 
     lab-beta:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -81,12 +81,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-beta" ]
 
     lab-gamma:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -97,12 +97,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-gamma" ]
 
     lab-delta:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -113,12 +113,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-delta" ]
 
     lab-epsilon:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -129,12 +129,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-epsilon" ]
 
     lab-zeta:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -145,12 +145,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-zeta" ]
 
     lab-eta:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -161,12 +161,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-eta" ]
 
     lab-theta:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -177,12 +177,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-theta" ]
 
     lab-iota:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -193,12 +193,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-iota" ]
 
     lab-kappa:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -209,12 +209,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-kappa" ]
 
     lab-lambda:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -225,12 +225,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-lambda" ]
 
     lab-mu:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -241,12 +241,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-mu" ]
 
     lab-nu:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -257,12 +257,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-nu" ]
 
     lab-xi:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -273,12 +273,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-xi" ]
 
     lab-omicron:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -289,12 +289,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-omicron" ]
 
     lab-pi:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -305,12 +305,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-pi" ]
 
     lab-rho:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -321,12 +321,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-rho" ]
 
     lab-sigma:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -337,12 +337,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-sigma" ]
 
     lab-tau:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -353,12 +353,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-tau" ]
 
     lab-upsilon:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -369,12 +369,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-upsilon" ]
 
     lab-phi:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -385,12 +385,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-phi" ]
 
     lab-chi:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -401,12 +401,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-chi" ]
 
     lab-psi:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -417,12 +417,12 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-psi" ]
 
     lab-omega:
       elasticsearch:
-        cluster: [ "all" ]
+        cluster: [ ]
         indices:
           - names: [ "**" ]
             privileges: [ "read", "view_index_metadata"]
@@ -433,5 +433,5 @@ kibana:
         run_as: [ ]
       kibana:
         - base: [ ]
-          feature: *labEditor
+          feature: *kibana_features_lab
           spaces: [ "lab-omega" ]

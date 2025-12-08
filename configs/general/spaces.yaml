@@ -1,29 +1,60 @@
-defaults:
-  kibana:
-    data_views:
-      default: &data_views_default
-        generic-logs:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "logs-*"
-        generic-traces:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "traces-*"
-        generic-metrics:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "metrics-*"
-        generic-synthetics:
-          timeFieldName: "@timestamp"
-          typeMeta: { }
-          title: "synthetics-*"
-    settings:
-      default: &settings_default
-        "doc_table:highlight": false
-        "hideAnnouncements": null
-        "observability:apmServiceGroupMaxNumberOfServices": 500
-        "discover:sampleSize": 10000
+anachors:
+  data_views:
+    lab: &data_views_lab
+      generic-logs:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "logs-*"
+      generic-traces:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "traces-*"
+      generic-metrics:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "metrics-*"
+      generic-synthetics:
+        timeFieldName: "@timestamp"
+        typeMeta: { }
+        title: "synthetics-*"
+  settings:
+    lab: &settings_lab
+      "doc_table:highlight": false
+      "hideAnnouncements": null
+      "observability:apmServiceGroupMaxNumberOfServices": 500
+      "discover:sampleSize": 10000
+  spaces:
+    lab:
+      disabledFeatures: &spaces_disabled_features_lab
+        - "searchSynonyms"
+        - "searchQueryRules"
+        - "searchPlayground"
+        - "enterpriseSearch"
+        - "searchInferenceEndpoints"
+        - "enterpriseSearchApplications"
+        - "enterpriseSearchAnalytics"
+        - "siemV4"
+        - "securitySolutionCasesV3"
+        - "securitySolutionTimeline"
+        - "securitySolutionNotes"
+        - "securitySolutionAssistant"
+        - "securitySolutionAttackDiscovery"
+        - "securitySolutionSiemMigrations"
+        - "logs"
+        - "infrastructure"
+        - "uptime"
+        - "observabilityCasesV3"
+        - "slo"
+        - "observabilityAIAssistant"
+        - "dataQuality"
+        - "monitoring"
+        - "fleetv2"
+        - "aiAssistantManagementSelection"
+        - "generalCasesV3"
+        - "ml"
+        - "agentBuilder"
+        - "maintenanceWindow"
+        - "osquery"
 
 kibana:
   spaces:
@@ -34,8 +65,7 @@ kibana:
         initials: D
         color: "#000000"
         disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
-        imageUrl: ''
-      settings: *settings_default
+      settings: *settings_lab
       data_views:
         all:
           timeFieldName: "@timestamp"
@@ -50,288 +80,264 @@ kibana:
     lab-alpha:
       space:
         name: Lab Alpha
-        description: Lab Alpha
+        description: "for Alice Walker"
         initials: AA
         color: "#39FF14"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: {}
 
     lab-beta:
       space:
         name: Lab Beta
-        description: Lab Beta
+        description: "for Brian Carter"
         initials: BA
         color: "#14FFE1"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-gamma:
       space:
         name: Lab Gamma
-        description: Lab Gamma
+        description: "for Chloe Anderson"
         initials: GA
         color: "#1476FF"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-delta:
       space:
         name: Lab Delta
-        description: Lab Delta
+        description: "for Daniel Brooks"
         initials: DA
         color: "#8E14FF"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-epsilon:
       space:
         name: Lab Epsilon
-        description: Lab Epsilon
+        description: "for Emma Collins"
         initials: EN
         color: "#FF14E8"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-zeta:
       space:
         name: Lab Zeta
-        description: Lab Zeta
+        description: "for Frank Harris"
         initials: ZA
         color: "#FF1476"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-eta:
       space:
         name: Lab Eta
-        description: Lab Eta
+        description: "for Grace Miller"
         initials: EA
         color: "#FF3914"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-theta:
       space:
         name: Lab Theta
-        description: Lab Theta
+        description: "for Henry Turner"
         initials: TA
         color: "#FFA114"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-iota:
       space:
         name: Lab Iota
-        description: Lab Iota
+        description: "for Isabella Reed"
         initials: IA
         color: "#E1FF14"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-kappa:
       space:
         name: Lab Kappa
-        description: Lab Kappa
+        description: "for Jack Morgan"
         initials: KA
         color: "#76FF14"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-lambda:
       space:
         name: Lab Lambda
-        description: Lab Lambda
+        description: "for Karen Murphy"
         initials: LA
         color: "#14FF76"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-mu:
       space:
         name: Lab Mu
-        description: Lab Mu
+        description: "for Liam Foster"
         initials: MU
         color: "#14FFA1"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-nu:
       space:
         name: Lab Nu
-        description: Lab Nu
+        description: "for Mia Powell"
         initials: NU
         color: "#14E1FF"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-xi:
       space:
         name: Lab Xi
-        description: Lab Xi
+        description: "for Noah Simmons"
         initials: XI
         color: "#7614FF"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-omicron:
       space:
         name: Lab Omicron
-        description: Lab Omicron
+        description: "for Olivia Hayes"
         initials: "ON"
         color: "#E114FF"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-pi:
       space:
         name: Lab Pi
-        description: Lab Pi
+        description: "for Peter Ramirez"
         initials: PI
         color: "#FF7614"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-rho:
       space:
         name: Lab Rho
-        description: Lab Rho
+        description: "for Quinn Parker"
         initials: RO
         color: "#FFE114"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-sigma:
       space:
         name: Lab Sigma
-        description: Lab Sigma
+        description: "for Ryan Cooper"
         initials: SA
         color: "#A1FF14"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-tau:
       space:
         name: Lab Tau
-        description: Lab Tau
+        description: "for Sophia Bennett"
         initials: TU
         color: "#14FF39"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-upsilon:
       space:
         name: Lab Upsilon
-        description: Lab Upsilon
+        description: "for Thomas Rivera"
         initials: UN
         color: "#14FFA1"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-phi:
       space:
         name: Lab Phi
-        description: Lab Phi
+        description: "for Uma Jenkins"
         initials: FI
         color: "#3914FF"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-chi:
       space:
         name: Lab Chi
-        description: Lab Chi
+        description: "for Victor Lewis"
         initials: CI
         color: "#00FF7F"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
 
-      data_views: *data_views_default
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-psi:
       space:
         name: Lab Psi
-        description: Lab Psi
+        description: "for Will Scott"
         initials: PS
         color: "#DC143C"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
 
     lab-omega:
       space:
         name: Lab Omega
-        description: Lab Omega
+        description: "for Zoe Barnes"
         initials: OA
         color: "#4169FF"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics","siemV4","securitySolutionCasesV3","securitySolutionTimeline","securitySolutionNotes","securitySolutionAssistant","securitySolutionAttackDiscovery","securitySolutionSiemMigrations","logs","infrastructure","uptime","observabilityCasesV3","slo","observabilityAIAssistant","dataQuality","monitoring","fleetv2","aiAssistantManagementSelection","generalCasesV3","ml","agentBuilder","maintenanceWindow","osquery" ]
-        imageUrl: ''
-      settings: *settings_default
-      data_views: *data_views_default
+        disabledFeatures: *spaces_disabled_features_lab
+      settings: *settings_lab
+      data_views: *data_views_lab
       agent_policies: { }
