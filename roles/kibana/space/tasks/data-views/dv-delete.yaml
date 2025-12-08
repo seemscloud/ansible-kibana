@@ -1,9 +1,9 @@
 ---
-- name: "DATA VIEWS: DELETE: Request (Space: {{ space_name }})"
+- name: "DATA VIEWS: DELETE: Request (All Spaces)"
   register: deleted_resources
   uri:
     method: DELETE
-    url: "{{ kibana_endpoint }}/s/{{ space_name }}/api/data_views/data_view/{{ item.id }}"
+    url: "{{ kibana_endpoint }}/s/{{ item.space_name }}/api/data_views/data_view/{{ item.id }}"
     status_code: [ 200 ]
     body_format: json
     return_content: no
@@ -13,7 +13,7 @@
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
   with_items:
-    - "{{ dv_resources_to_delete }}"
+    - "{{ all_dv_to_delete }}"
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
@@ -21,3 +21,17 @@
     - kibana-debug-all
   async: 30
   poll: 0
+
+- name: "DATA VIEWS: DELETE: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 30
+  delay: 1
+  with_items: "{{ deleted_resources.results }}"
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all

@@ -1,0 +1,73 @@
+---
+- name: "DATA VIEWS: SETUP: Process Space {{ current_space }}"
+  set_fact:
+    local_resources_map: "{{ kibana.spaces[current_space].data_views | default({}) }}"
+    remote_resources_list: "{{ (fetched_data_views_by_space | from_json)[current_space] | default([]) }}"
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "DATA VIEWS: SETUP: Extract Keys {{ current_space }}"
+  set_fact:
+    local_keys: "{{ local_resources_map.keys() | list }}"
+    remote_ids: "{{ remote_resources_list | map(attribute='id') | list }}"
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "DATA VIEWS: SETUP: Calculate Actions {{ current_space }}"
+  set_fact:
+    # Create: local key K where (K + '-' + space) is NOT in remote_ids
+    expected_remote_ids_map: "{{ dict(local_keys | zip(local_keys | map('regex_replace', '$', '-' ~ current_space))) }}"
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "DATA VIEWS: SETUP: Calculate Local Lists (Jinja2) {{ current_space }}"
+  set_fact:
+    current_dv_create: >-
+      {% set res = [] %}
+      {% for key, expected_id in expected_remote_ids_map.items() %}
+        {% if expected_id not in remote_ids %}
+          {% set _ = res.append({'space_name': current_space, 'name': key}) %}
+        {% endif %}
+      {% endfor %}
+      {{ res | to_json }}
+    current_dv_update: >-
+      {% set res = [] %}
+      {% for key, expected_id in expected_remote_ids_map.items() %}
+        {% if expected_id in remote_ids %}
+          {% set _ = res.append({'space_name': current_space, 'name': key, 'id': expected_id}) %}
+        {% endif %}
+      {% endfor %}
+      {{ res | to_json }}
+    current_dv_delete: >-
+      {% set res = [] %}
+      {% for rid in remote_ids %}
+        {% if rid not in expected_remote_ids_map.values() %}
+           {% set _ = res.append({'space_name': current_space, 'id': rid}) %}
+        {% endif %}
+      {% endfor %}
+      {{ res | to_json }}
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "DATA VIEWS: SETUP: Append to Global Lists {{ current_space }}"
+  set_fact:
+    all_dv_to_create: "{{ all_dv_to_create + (current_dv_create | from_json) }}"
+    all_dv_to_update: "{{ all_dv_to_update + (current_dv_update | from_json) }}"
+    all_dv_to_delete: "{{ all_dv_to_delete + (current_dv_delete | from_json) }}"
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all

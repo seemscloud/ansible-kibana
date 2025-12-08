@@ -58,13 +58,17 @@
     - kibana-run-all
     - kibana-debug-all
 
+- name: "DATA VIEWS: Define target spaces"
+  set_fact:
+    target_spaces: "{{ (resources_to_create + resources_to_update) | unique }}"
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all
+
 - name: "DATA VIEWS: "
   include_tasks: data-views/main.yaml
-  with_items:
-    - "{{ resources_to_create }}"
-    - "{{ resources_to_update }}"
-  loop_control:
-    loop_var: space_name
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug

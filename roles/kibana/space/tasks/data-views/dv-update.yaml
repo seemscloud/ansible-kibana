@@ -1,20 +1,20 @@
 ---
-- name: "DATA VIEWS: UPDATE: Request (Space: {{ space_name }})"
+- name: "DATA VIEWS: UPDATE: Request (All Spaces)"
   register: updated_resources
   uri:
     method: POST
-    url: "{{ kibana_endpoint }}/s/{{ space_name }}/api/data_views/data_view/{{ item.id }}"
+    url: "{{ kibana_endpoint }}/s/{{ item.space_name }}/api/data_views/data_view/{{ item.id }}"
     status_code: [ 200 ]
     body_format: json
     return_content: no
     validate_certs: no
     timeout: 300
-    body: "{{ { 'data_view': kibana.spaces[space_name].data_views[item.name] | combine({'name' : item.name }) } | combine({'refresh_fields' : true }) }}"
+    body: "{{ { 'data_view': kibana.spaces[item.space_name].data_views[item.name] | combine({'name' : item.name }) } | combine({'refresh_fields' : true }) }}"
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
   with_items:
-    - "{{ dv_resources_to_update }}"
+    - "{{ all_dv_to_update }}"
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
@@ -22,3 +22,17 @@
     - kibana-debug-all
   async: 30
   poll: 0
+
+- name: "DATA VIEWS: UPDATE: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 30
+  delay: 1
+  with_items: "{{ updated_resources.results }}"
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all

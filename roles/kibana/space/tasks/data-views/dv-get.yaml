@@ -1,62 +1,57 @@
 ---
-- name: "DATA VIEWS: GET: Request (Space: {{ space_name }})"
-  register: fetched_resources
+- name: "DATA VIEWS: GET: Request (All Spaces)"
   uri:
     method: GET
-    url: "{{ kibana_endpoint }}/s/{{ space_name }}/api/data_views"
+    url: "{{ kibana_endpoint }}/s/{{ item }}/api/data_views"
     status_code: [ 200 ]
     body_format: json
-    return_content: no
+    return_content: yes
     validate_certs: no
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
+  with_items: "{{ target_spaces }}"
+  register: fetched_resources_raw
+  async: 30
+  poll: 0
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "DATA VIEWS: GET: DEBUG: Request (Space: {{ space_name }})"
-  debug:
-    msg: "{{ fetched_resources.json.data_view }}"
-  when: fetched_resources.json is defined
+- name: "DATA VIEWS: GET: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: fetched_resources_results
+  until: fetched_resources_results.finished
+  retries: 30
+  delay: 1
+  with_items: "{{ fetched_resources_raw.results }}"
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "DATA VIEWS: GET: Setup Empty Array (Space: {{ space_name }})"
+- name: "DATA VIEWS: GET: Populate Dictionary"
   set_fact:
-    fetched_resources_names: [ ]
+    fetched_data_views_by_space: >-
+      {% set res = {} %}
+      {% for r in fetched_resources_results.results %}
+        {% if r.json is defined and r.json.data_view is defined %}
+          {% set _ = res.update({r.item.item: r.json.data_view}) %}
+        {% endif %}
+      {% endfor %}
+      {{ res | to_json }}
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "DATA VIEWS: GET: Parse Names (Space: {{ space_name }})"
-  set_fact:
-    fetched_resources_names: "{{ fetched_resources_names | default([]) + [{'name': item.id, 'id': item.id}] }}"
-  with_items: "{{ fetched_resources.json.data_view }}"
-  when: fetched_resources.json.data_view is defined
-  tags:
-    - kibana-data-views-run
-    - kibana-data-views-debug
-    - kibana-run-all
-    - kibana-debug-all
-
-- debug:
-    msg: "{{ fetched_resources_names  }}"
-  tags:
-    - kibana-data-views-run
-    - kibana-data-views-debug
-    - kibana-run-all
-    - kibana-debug-all
-
-- name: "DATA VIEWS: GET: DEBUG: Parse Names (Space: {{ space_name }})"
+- name: "DATA VIEWS: GET: DEBUG"
   debug:
-    msg: "{{ fetched_resources_names }}"
+    msg: "{{ fetched_data_views_by_space }}"
   tags:
     - kibana-data-views-debug
     - kibana-debug-all

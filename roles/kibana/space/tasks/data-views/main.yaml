@@ -1,11 +1,3 @@
-- name: "DATA VIEWS: Load Local Resource"
-  include_tasks: dv-load.yaml
-  tags:
-    - kibana-data-views-run
-    - kibana-data-views-debug
-    - kibana-run-all
-    - kibana-debug-all
-
 - name: "DATA VIEWS: Get Remote Resources"
   include_tasks: dv-get.yaml
   tags:
