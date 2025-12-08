@@ -5,120 +5,96 @@ kibana:
     lab-alpha:
       full_name: Lab Alpha
       email: ""
-      roles:
-        - "lab-alpha"
+      roles: [ "lab-alpha" ]
     lab-beta:
       full_name: Lab Beta
       email: ""
-      roles:
-        - "lab-beta"
+      roles: [ "lab-beta" ]
     lab-gamma:
       full_name: Lab Gamma
       email: ""
-      roles:
-        - "lab-gamma"
+      roles: [ "lab-gamma" ]
     lab-delta:
       full_name: Lab Delta
       email: ""
-      roles:
-        - "lab-delta"
+      roles: [ "lab-delta" ]
     lab-epsilon:
       full_name: Lab Epsilon
       email: ""
-      roles:
-        - "lab-epsilon"
+      roles: [ "lab-epsilon" ]
     lab-zeta:
       full_name: Lab Zeta
       email: ""
-      roles:
-        - "lab-zeta"
+      roles: [ "lab-zeta" ]
     lab-eta:
       full_name: Lab Eta
       email: ""
-      roles:
-        - "lab-eta"
+      roles: [ "lab-eta" ]
     lab-theta:
       full_name: Lab Theta
       email: ""
-      roles:
-        - "lab-theta"
+      roles: [ "lab-theta" ]
     lab-iota:
       full_name: Lab Iota
       email: ""
-      roles:
-        - "lab-iota"
+      roles: [ "lab-iota" ]
     lab-kappa:
       full_name: Lab Kappa
       email: ""
-      roles:
-        - "lab-kappa"
+      roles: [ "lab-kappa" ]
     lab-lambda:
       full_name: Lab Lambda
       email: ""
-      roles:
-        - "lab-lambda"
+      roles: [ "lab-lambda" ]
     lab-mu:
       full_name: Lab Mu
       email: ""
-      roles:
-        - "lab-mu"
+      roles: [ "lab-mu" ]
     lab-nu:
       full_name: Lab Nu
       email: ""
-      roles:
-        - "lab-nu"
+      roles: [ "lab-nu" ]
     lab-xi:
       full_name: Lab Xi
       email: ""
-      roles:
-        - "lab-xi"
+      roles: [ "lab-xi" ]
     lab-omicron:
       full_name: Lab Omicron
       email: ""
-      roles:
-        - "lab-omicron"
+      roles: [ "lab-omicron" ]
     lab-pi:
       full_name: Lab Pi
       email: ""
-      roles:
-        - "lab-pi"
+      roles: [ "lab-pi" ]
     lab-rho:
       full_name: Lab Rho
       email: ""
-      roles:
-        - "lab-rho"
+      roles: [ "lab-rho" ]
     lab-sigma:
       full_name: Lab Sigma
       email: ""
-      roles:
-        - "lab-sigma"
+      roles: [ "lab-sigma" ]
     lab-tau:
       full_name: Lab Tau
       email: ""
-      roles:
-        - "lab-tau"
+      roles: [ "lab-tau" ]
     lab-upsilon:
       full_name: Lab Upsilon
       email: ""
-      roles:
-        - "lab-upsilon"
+      roles: [ "lab-upsilon" ]
     lab-phi:
       full_name: Lab Phi
       email: ""
-      roles:
-        - "lab-phi"
+      roles: [ "lab-phi" ]
     lab-chi:
       full_name: Lab Chi
       email: ""
-      roles:
-        - "lab-chi"
+      roles: [ "lab-chi" ]
     lab-psi:
       full_name: Lab Psi
       email: ""
-      roles:
-        - "lab-psi"
+      roles: [ "lab-psi" ]
     lab-omega:
       full_name: Lab Omega
       email: ""
-      roles:
-        - "lab-omega"
+      roles: [ "lab-omega" ]
