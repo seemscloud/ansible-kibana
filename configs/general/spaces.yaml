@@ -22,7 +22,8 @@ defaults:
       default: &settings_default
         "doc_table:highlight": false
         "hideAnnouncements": null
-        "observability:apmServiceGroupMaxNumberOfServices": 10000
+        "observability:apmServiceGroupMaxNumberOfServices": 500
+        "discover:sampleSize": 10000
 
 kibana:
   spaces:
