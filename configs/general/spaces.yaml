@@ -2,18 +2,22 @@ defaults:
   kibana:
     data_views:
       default: &data_views_default
-        generic-logs-apm:
+        generic-logs:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "traces-apm-*"
-        generic-traces-apm:
+          title: "logs-*"
+        generic-traces:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "traces-apm-*"
-        generic-metrics-apm:
+          title: "traces-*"
+        generic-metrics:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "metrics-apm-*"
+          title: "metrics-*"
+        generic-synthetics:
+          timeFieldName: "@timestamp"
+          typeMeta: { }
+          title: "synthetics-*"
     integrations:
       fleet_server:
         vars: &integrations_fleet_server_vars
@@ -170,14 +174,14 @@ kibana:
         "doc_table:highlight": false
         hideAnnouncements: null
       data_views:
-        logs:
+        all:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "logs-*-default"
+          title: "*"
         trash:
           timeFieldName: "@timestamp"
           typeMeta: { }
-          title: "logs-*-trash"
+          title: "*"
       agent_policies:
         fleet-server:
           settings:

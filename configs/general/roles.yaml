@@ -56,7 +56,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -72,7 +72,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -88,7 +88,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -104,7 +104,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -120,7 +120,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -136,7 +136,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -152,7 +152,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -168,7 +168,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -184,7 +184,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -200,7 +200,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -216,7 +216,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -232,7 +232,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -248,7 +248,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -264,7 +264,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -280,7 +280,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -296,7 +296,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -312,7 +312,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -328,7 +328,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -344,7 +344,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -360,7 +360,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -376,7 +376,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -392,7 +392,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
@@ -408,7 +408,7 @@ kibana:
       elasticsearch:
         cluster: [ "all" ]
         indices:
-          - names: [ "**" ]
+          - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
             allow_restricted_indices: false
           - names: [ ".slo-observability.*" ]
