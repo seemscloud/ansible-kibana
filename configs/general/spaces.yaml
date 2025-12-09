@@ -102,6 +102,7 @@ anachors:
         - "rulesSettings"
         - "fleet"
         - "advancedSettings"
+        - "apm"
 
 kibana:
   spaces:
@@ -111,7 +112,7 @@ kibana:
         description: Default
         initials: D
         color: "#000000"
-        disabledFeatures: [ "searchSynonyms","searchQueryRules","searchPlayground","enterpriseSearch","searchInferenceEndpoints","enterpriseSearchApplications","enterpriseSearchAnalytics" ]
+        disabledFeatures: [ ]
       settings: *settings_lab
       default_data_view: all
       data_views: *data_views_lab
