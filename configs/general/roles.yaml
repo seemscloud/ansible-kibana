@@ -54,7 +54,7 @@ kibana:
   roles:
     lab-alpha:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -70,7 +70,7 @@ kibana:
 
     lab-beta:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -86,7 +86,7 @@ kibana:
 
     lab-gamma:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -102,7 +102,7 @@ kibana:
 
     lab-delta:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -118,7 +118,7 @@ kibana:
 
     lab-epsilon:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -134,7 +134,7 @@ kibana:
 
     lab-zeta:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -150,7 +150,7 @@ kibana:
 
     lab-eta:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -166,7 +166,7 @@ kibana:
 
     lab-theta:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -182,7 +182,7 @@ kibana:
 
     lab-iota:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -198,7 +198,7 @@ kibana:
 
     lab-kappa:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -214,7 +214,7 @@ kibana:
 
     lab-lambda:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -230,7 +230,7 @@ kibana:
 
     lab-mu:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -246,7 +246,7 @@ kibana:
 
     lab-nu:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -262,7 +262,7 @@ kibana:
 
     lab-xi:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -278,7 +278,7 @@ kibana:
 
     lab-omicron:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -294,7 +294,7 @@ kibana:
 
     lab-pi:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -310,7 +310,7 @@ kibana:
 
     lab-rho:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -326,7 +326,7 @@ kibana:
 
     lab-sigma:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -342,7 +342,7 @@ kibana:
 
     lab-tau:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -358,7 +358,7 @@ kibana:
 
     lab-upsilon:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -374,7 +374,7 @@ kibana:
 
     lab-phi:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -390,7 +390,7 @@ kibana:
 
     lab-chi:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -406,7 +406,7 @@ kibana:
 
     lab-psi:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "*" ]
             privileges: [ "read", "view_index_metadata"]
@@ -422,7 +422,7 @@ kibana:
 
     lab-omega:
       elasticsearch:
-        cluster: [ ]
+        cluster: [ "manage_ml" ]
         indices:
           - names: [ "**" ]
             privileges: [ "read", "view_index_metadata"]
