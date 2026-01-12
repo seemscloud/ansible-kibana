@@ -10,6 +10,7 @@
         - kibana-spaces-debug
         - kibana-data-views-run
         - kibana-data-views-debug
+        - kibana-default-data-view-run
         - kibana-agent-policies-run
         - kibana-agent-policies-debug
         - kibana-integrations-run
