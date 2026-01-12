@@ -9,7 +9,7 @@
     return_content: no
     validate_certs: no
     timeout: 300
-    body: "{{ { 'data_view': kibana.spaces[item.space_name].data_views[item.name] | combine({'name': item.name, 'id': item.name ~ '-' ~ item.space_name }) } }}"
+    body: "{{ { 'data_view': kibana.spaces[item.space_name].data_views[item.name] | combine({'name': (item.name | replace('-', '_')), 'id': (item.space_name | replace('-', '_')) ~ '-' ~ (item.name | replace('-', '_')) }) } }}"
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
@@ -20,7 +20,7 @@
     - kibana-data-views-debug
     - kibana-run-all
     - kibana-debug-all
-  async: 30
+  async: 300
   poll: 0
   changed_when: false
 
@@ -29,7 +29,7 @@
     jid: "{{ item.ansible_job_id }}"
   register: job_result
   until: job_result.finished
-  retries: 30
+  retries: 60
   delay: 1
   with_items: "{{ created_resources.results }}"
   changed_when: item.changed | default(true)

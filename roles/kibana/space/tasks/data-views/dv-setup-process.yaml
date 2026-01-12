@@ -21,8 +21,13 @@
 
 - name: "DATA VIEWS: SETUP: Calculate Actions {{ current_space }}"
   set_fact:
-    # Create: local key K where (K + '-' + space) is NOT in remote_ids
-    expected_remote_ids_map: "{{ dict(local_keys | zip(local_keys | map('regex_replace', '$', '-' ~ current_space))) }}"
+    # Create: local key K where (sanitized space-name prefix + sanitized key) is NOT in remote_ids
+    expected_remote_ids_map: >-
+      {%- set res = {} -%}
+      {%- for key in local_keys -%}
+        {%- set _ = res.update({key: (current_space | replace('-', '_')) ~ '-' ~ (key | replace('-', '_'))}) -%}
+      {%- endfor -%}
+      {{ res }}
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug

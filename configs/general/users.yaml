@@ -2,6 +2,16 @@ init_password: 321P4ssw0rd123
 
 kibana:
   users:
+    lab-admin-aaa:
+      full_name: "Admin Aaa"
+      roles: [ "lab-admin" ]
+    lab-admin-bbb:
+      full_name: "Admin Bbb"
+      roles: [ "lab-admin" ]
+    lab-admin-ccc:
+      full_name: "Admin Ccc"
+      roles: [ "lab-admin" ]
+
     lab-alpha:
       full_name: "Alice Walker"
       roles: [ "lab-alpha" ]

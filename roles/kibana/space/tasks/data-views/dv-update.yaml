@@ -9,7 +9,7 @@
     return_content: no
     validate_certs: no
     timeout: 300
-    body: "{{ { 'data_view': kibana.spaces[item.space_name].data_views[item.name] | combine({'name' : item.name }) } | combine({'refresh_fields' : true }) }}"
+    body: "{{ { 'data_view': kibana.spaces[item.space_name].data_views[item.name] | combine({'name' : (item.name | replace('-', '_')) }) } | combine({'refresh_fields' : true }) }}"
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true

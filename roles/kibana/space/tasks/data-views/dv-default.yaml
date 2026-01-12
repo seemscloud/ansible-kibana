@@ -9,8 +9,8 @@
     validate_certs: no
     timeout: 300
     body:
-      data_view_id: "{{ (kibana.spaces[item].default_data_view | default('')) ~ '-' ~ item }}"
-      force: true
+    data_view_id: "{{ (item | replace('-', '_')) ~ '-' ~ (kibana.spaces[item].default_data_view | default('') | replace('-', '_')) }}"
+    force: true
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
@@ -21,5 +21,6 @@
     - kibana-data-views-debug
     - kibana-run-all
     - kibana-debug-all
+    - kibana-default-data-view-run
 
 
