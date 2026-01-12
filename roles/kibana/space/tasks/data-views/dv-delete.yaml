@@ -19,7 +19,7 @@
     - kibana-data-views-debug
     - kibana-run-all
     - kibana-debug-all
-  async: 30
+  async: 300
   poll: 0
 
 - name: "DATA VIEWS: DELETE: Wait for Request"
@@ -27,8 +27,8 @@
     jid: "{{ item.ansible_job_id }}"
   register: job_result
   until: job_result.finished
-  retries: 30
-  delay: 1
+  retries: 300
+  delay: 0
   with_items: "{{ deleted_resources.results }}"
   changed_when: item.changed | default(true)
   tags:

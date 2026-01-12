@@ -9,7 +9,7 @@
     return_content: no
     validate_certs: no
     timeout: 300
-    body: "{{ { 'data_view': kibana.spaces[item.space_name].data_views[item.name] | combine({'name': (item.name | replace('-', '_')), 'id': (item.space_name | replace('-', '_')) ~ '-' ~ (item.name | replace('-', '_')) }) } }}"
+    body: "{{ { 'data_view': kibana.spaces[item.space_name].data_views[item.name] | combine({'name': item.name, 'id': (item.space_name | replace('-', '_')) ~ '-' ~ (item.name | replace('-', '_')) }) } }}"
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
@@ -30,7 +30,7 @@
   register: job_result
   until: job_result.finished
   retries: 60
-  delay: 1
+  delay: 0
   with_items: "{{ created_resources.results }}"
   changed_when: item.changed | default(true)
   tags:

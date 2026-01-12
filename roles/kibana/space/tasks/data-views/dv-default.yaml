@@ -1,5 +1,6 @@
 ---
 - name: "DATA VIEWS: DEFAULT: Set default data view per space"
+  register: default_data_view_set
   uri:
     method: POST
     url: "{{ kibana_endpoint }}/s/{{ item }}/api/data_views/default"
@@ -9,13 +10,31 @@
     validate_certs: no
     timeout: 300
     body:
-    data_view_id: "{{ (item | replace('-', '_')) ~ '-' ~ (kibana.spaces[item].default_data_view | default('') | replace('-', '_')) }}"
-    force: true
+      data_view_id: "{{ (item | replace('-', '_')) ~ '-' ~ (kibana.spaces[item].default_data_view | default('') | replace('-', '_')) }}"
+      force: true
     headers:
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
   with_items: "{{ target_spaces }}"
   when: (kibana.spaces[item].default_data_view | default(None)) is not none
+  tags:
+    - kibana-data-views-run
+    - kibana-data-views-debug
+    - kibana-run-all
+    - kibana-debug-all
+    - kibana-default-data-view-run
+  async: 300
+  poll: 0
+
+- name: "DATA VIEWS: DEFAULT: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ default_data_view_set.results }}"
+  changed_when: item.changed | default(true)
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug

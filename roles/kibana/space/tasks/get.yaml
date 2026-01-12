@@ -15,6 +15,7 @@
     - kibana-spaces-debug
     - kibana-data-views-run
     - kibana-data-views-debug
+    - kibana-default-data-view-run
     - kibana-agent-policies-run
     - kibana-integrations-run
     - kibana-settings-run
@@ -29,6 +30,7 @@
   tags:
     - kibana-spaces-debug
     - kibana-data-views-debug
+    - kibana-default-data-view-run
     - kibana-agent-policies-debug
     - kibana-integrations-debug
     - kibana-settings-debug
@@ -42,6 +44,7 @@
     - kibana-spaces-debug
     - kibana-data-views-run
     - kibana-data-views-debug
+    - kibana-default-data-view-run
     - kibana-agent-policies-run
     - kibana-integrations-run
     - kibana-settings-run
@@ -58,6 +61,7 @@
     - kibana-spaces-debug
     - kibana-data-views-run
     - kibana-data-views-debug
+    - kibana-default-data-view-run
     - kibana-agent-policies-run
     - kibana-integrations-run
     - kibana-settings-run
@@ -71,6 +75,7 @@
   tags:
     - kibana-spaces-debug
     - kibana-data-views-debug
+    - kibana-default-data-view-run
     - kibana-agent-policies-debug
     - kibana-integrations-debug
     - kibana-settings-debug

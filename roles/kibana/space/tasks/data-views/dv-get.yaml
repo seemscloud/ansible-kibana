@@ -17,6 +17,7 @@
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
+    - kibana-default-data-view-run
     - kibana-run-all
     - kibana-debug-all
 
@@ -32,6 +33,7 @@
   tags:
     - kibana-data-views-run
     - kibana-data-views-debug
+    - kibana-default-data-view-run
     - kibana-run-all
     - kibana-debug-all
 
