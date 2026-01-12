@@ -5,8 +5,6 @@
     ap_resources_to_update: "{{ ap_resources_names | intersect(ap_fetched_resources_names) | list }}"
     ap_resources_to_delete: "{{ ap_fetched_resources_names | difference(ap_resources_names) | list }}"
   tags:
-    - kibana-integrations-run
-    - kibana-integrations-debug
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
@@ -16,7 +14,6 @@
   debug:
     msg: "{{ ap_resources_to_create }}"
   tags:
-    - kibana-integrations-debug
     - kibana-agent-policies-debug
     - kibana-debug-all
 
@@ -24,7 +21,6 @@
   debug:
     msg: "{{ ap_resources_to_update }}"
   tags:
-    - kibana-integrations-debug
     - kibana-agent-policies-debug
     - kibana-debug-all
 
@@ -32,6 +28,5 @@
   debug:
     msg: "{{ ap_resources_to_delete }}"
   tags:
-    - kibana-integrations-debug
     - kibana-agent-policies-debug
     - kibana-debug-all

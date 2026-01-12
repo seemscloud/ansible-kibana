@@ -1,0 +1,44 @@
+---
+- name: "INTEGRATIONS: LOAD: Setup locals"
+  set_fact:
+    int_local_list: []
+    int_local_map: {}
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: LOAD: Flatten from config"
+  set_fact:
+    int_local_list: >-
+      {{
+        int_local_list + (
+          ap_item.integrations | default([]) | list
+        )
+      }}
+  with_items: "{{ kibana.agent_policies | default([]) }}"
+  loop_control:
+    loop_var: ap_item
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: LOAD: Build map"
+  set_fact:
+    int_local_map: "{{ dict(int_local_list | map(attribute='name') | zip(int_local_list)) }}"
+  when: int_local_list | length > 0
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: LOAD: DEBUG: names"
+  debug:
+    msg: "{{ int_local_map.keys() | list }}"
+  tags:
+    - kibana-agent-policies-debug
+    - kibana-debug-all

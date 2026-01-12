@@ -1,0 +1,38 @@
+---
+- name: "INTEGRATIONS: DELETE: Request"
+  register: int_deleted_resources
+  uri:
+    method: DELETE
+    url: "{{ kibana_endpoint }}/s/default/api/fleet/package_policies/{{ int_remote_id_by_name[item] }}"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    timeout: 300
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+      kbn-xsrf: true
+  with_items:
+    - "{{ int_to_delete }}"
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+  async: 300
+  poll: 0
+
+- name: "INTEGRATIONS: DELETE: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ int_deleted_resources.results }}"
+  changed_when: item.changed | default(true)
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all

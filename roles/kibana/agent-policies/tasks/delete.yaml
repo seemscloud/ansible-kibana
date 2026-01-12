@@ -3,7 +3,7 @@
   register: ap_deleted_resources
   uri:
     method: POST
-    url: "{{ kibana_endpoint }}/s/{{ space_name }}/api/fleet/agent_policies/delete"
+    url: "{{ kibana_endpoint }}/s/default/api/fleet/agent_policies/delete"
     status_code: [ 200 ]
     body_format: json
     return_content: no
@@ -20,5 +20,20 @@
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
-  async: 30
+  async: 300
   poll: 0
+
+- name: "AGENT POLICY: DELETE: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ ap_deleted_resources.results }}"
+  changed_when: item.changed | default(true)
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all

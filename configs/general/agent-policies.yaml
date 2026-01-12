@@ -1,1 +1,160 @@
-agent
+anachors:
+  agent_policies: {}
+  
+kibana:
+  agent_policies:
+    - name: fleet-server
+      description: Fleet Server
+      namespace: default
+      monitoring_enabled:
+        - traces
+      inactivity_timeout: 1209600
+      is_protected: false
+      space_ids:
+        - default
+      integrations:
+        - name: fleet-server
+          description: ''
+          namespace: default
+          policy_id: fleet-server
+          policy_ids:
+            - fleet-server
+          enabled: true
+          inputs:
+            - type: fleet-server
+              policy_template: fleet_server
+              enabled: true
+              streams: [ ]
+              vars:
+                max_agents:
+                  type: integer
+                max_connections:
+                  type: integer
+                custom:
+                  value: ''
+                  type: yaml
+          package:
+            name: fleet_server
+            title: Fleet Server
+            version: 1.6.0
+          force: false
+
+    - name: redis
+      description: Redis metrics/logs
+      namespace: default
+      monitoring_enabled: [ ]
+      space_ids:
+        - default
+      integrations:
+        - name: redis
+          description: ''
+          namespace: default
+          policy_id: redis
+          policy_ids:
+            - redis
+          enabled: true
+          inputs:
+            - type: logfile
+              policy_template: redis
+              enabled: false
+              streams:
+                - enabled: false
+                  data_stream:
+                    type: logs
+                    dataset: redis.log
+                  vars:
+                    paths:
+                      value:
+                        - /var/log/redis/redis-server.log*
+                      type: text
+                    tags:
+                      value:
+                        - redis-log
+                      type: text
+                    preserve_original_event:
+                      value: false
+                      type: bool
+                    processors:
+                      type: yaml
+            - type: redis
+              policy_template: redis
+              enabled: false
+              streams:
+                - enabled: false
+                  data_stream:
+                    type: logs
+                    dataset: redis.slowlog
+                  vars:
+                    hosts:
+                      value:
+                        - '127.0.0.1:6379'
+                      type: text
+                    password:
+                      value: ''
+                      type: password
+                    processors:
+                      type: yaml
+            - type: redis/metrics
+              policy_template: redis
+              enabled: true
+              streams:
+                - enabled: true
+                  data_stream:
+                    type: metrics
+                    dataset: redis.info
+                  vars:
+                    period:
+                      value: 5s
+                      type: text
+                    processors:
+                      type: yaml
+                - enabled: true
+                  data_stream:
+                    type: metrics
+                    dataset: redis.key
+                  vars:
+                    key.patterns:
+                      value: |
+                        - limit: 20
+                          pattern: '*'
+                      type: yaml
+                    period:
+                      value: 5s
+                      type: text
+                    processors:
+                      type: yaml
+                - enabled: true
+                  data_stream:
+                    type: metrics
+                    dataset: redis.keyspace
+                  vars:
+                    period:
+                      value: 5s
+                      type: text
+                    processors:
+                      type: yaml
+          vars:
+            hosts:
+              value:
+                - '127.0.0.1:6379'
+              type: text
+            idle_timeout:
+              value: 20s
+              type: text
+            maxconn:
+              value: 10
+              type: integer
+            network:
+              value: tcp
+              type: text
+            username:
+              value: ''
+              type: text
+            password:
+              value: ''
+              type: password
+          package:
+            name: redis
+            title: Redis
+            version: 1.20.0
+          force: false

@@ -20,6 +20,13 @@
         - kibana-debug-all
         - kibana-run-all
     - include_role:
+        name: ../roles/kibana/agent-policies
+      tags:
+        - kibana-agent-policies-run
+        - kibana-agent-policies-debug
+        - kibana-run-all
+        - kibana-debug-all
+    - include_role:
         name: ../roles/kibana/role
       tags:
         - kibana-roles-run

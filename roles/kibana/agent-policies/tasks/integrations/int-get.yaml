@@ -1,0 +1,54 @@
+---
+- name: "INTEGRATIONS: GET: Request (default space)"
+  register: int_fetched_resources
+  uri:
+    method: GET
+    url: "{{ kibana_endpoint }}/s/default/api/fleet/package_policies?perPage=500"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: GET: DEBUG: Request"
+  debug:
+    msg: "{{ int_fetched_resources.json }}"
+  when: int_fetched_resources.json is defined
+  tags:
+    - kibana-agent-policies-debug
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: GET: Setup Empty Arrays"
+  set_fact:
+    int_remote_names: []
+    int_remote_id_by_name: {}
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: GET: Parse items"
+  set_fact:
+    int_remote_names: "{{ int_remote_names + [item.name] }}"
+    int_remote_id_by_name: "{{ int_remote_id_by_name | combine({item.name: item.id}) }}"
+  with_items: "{{ int_fetched_resources.json['items'] }}"
+  when: int_fetched_resources.json['items'] is defined
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: GET: DEBUG: Names"
+  debug:
+    msg: "{{ int_remote_names }}"
+  tags:
+    - kibana-agent-policies-debug
+    - kibana-debug-all

@@ -1,0 +1,21 @@
+---
+- name: "INTEGRATIONS: SETUP: Difference / Intersect"
+  set_fact:
+    int_to_create: "{{ int_local_map.keys() | difference(int_remote_names) | list }}"
+    int_to_update: "{{ int_local_map.keys() | intersect(int_remote_names) | list }}"
+    int_to_delete: "{{ int_remote_names | difference(int_local_map.keys()) | list }}"
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: SETUP: Debug lists"
+  debug:
+    msg:
+      create: "{{ int_to_create }}"
+      update: "{{ int_to_update }}"
+      delete: "{{ int_to_delete }}"
+  tags:
+    - kibana-agent-policies-debug
+    - kibana-debug-all

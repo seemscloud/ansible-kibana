@@ -1,0 +1,49 @@
+---
+- name: "AGENT POLICY: UPDATE: Request"
+  register: ap_updated_resources
+  uri:
+    method: PUT
+    url: "{{ kibana_endpoint }}/s/default/api/fleet/agent_policies/{{ item }}"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    timeout: 300
+    body: >-
+      {{
+        ap_resources_map[item]
+        | combine({
+            'space_ids': (['default'] + (ap_resources_map[item].space_ids | default([]))) | unique
+          })
+        | dict2items
+        | rejectattr('key', 'equalto', 'integrations')
+        | list
+        | items2dict
+      }}
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+      kbn-xsrf: true
+  with_items:
+    - "{{ ap_resources_to_update }}"
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+  async: 300
+  poll: 0
+
+- name: "AGENT POLICY: UPDATE: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ ap_updated_resources.results }}"
+  changed_when: item.changed | default(true)
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all

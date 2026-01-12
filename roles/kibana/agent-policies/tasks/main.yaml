@@ -1,35 +1,29 @@
 - name: "AGENT POLICY: Load Local Resource"
-  include_tasks: ap-load.yaml
+  include_tasks: load.yaml
   tags:
-    - kibana-integrations-run
-    - kibana-integrations-debug
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "AGENT POLICY: Get Remote Resources"
-  include_tasks: ap-get.yaml
+- name: "AGENT POLICY: Get Remote Resources (default space)"
+  include_tasks: get.yaml
   tags:
-    - kibana-integrations-run
-    - kibana-integrations-debug
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
 
 - name: "AGENT POLICY: Setup Resources"
-  include_tasks: ap-setup.yaml
+  include_tasks: setup.yaml
   tags:
-    - kibana-integrations-run
-    - kibana-integrations-debug
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
 
 - name: "AGENT POLICY: Delete Resources"
-  include_tasks: ap-delete.yaml
+  include_tasks: delete.yaml
   tags:
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
@@ -37,7 +31,7 @@
     - kibana-debug-all
 
 - name: "AGENT POLICY: Create Resources"
-  include_tasks: ap-create.yaml
+  include_tasks: create.yaml
   tags:
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
@@ -45,22 +39,17 @@
     - kibana-debug-all
 
 - name: "AGENT POLICY: Update Resources"
-  include_tasks: ap-update.yaml
+  include_tasks: update.yaml
   tags:
     - kibana-agent-policies-run
     - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "AGENT POLICY: INTEGRATIONS: "
-  include_tasks: integration/main.yaml
-  with_items:
-    - "{{ ap_resources_to_update }}"
-    - "{{ ap_resources_to_create }}"
-  loop_control:
-    loop_var: policy_name
+- name: "INTEGRATIONS (PACKAGE POLICIES):"
+  include_tasks: integrations/main.yaml
   tags:
-    - kibana-integrations-run
-    - kibana-integrations-debug
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
     - kibana-run-all
     - kibana-debug-all

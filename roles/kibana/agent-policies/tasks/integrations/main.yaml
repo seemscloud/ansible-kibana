@@ -1,0 +1,48 @@
+---
+- name: "INTEGRATIONS: Load Local"
+  include_tasks: int-load.yaml
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: Get Remote"
+  include_tasks: int-get.yaml
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: Setup"
+  include_tasks: int-setup.yaml
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: Delete"
+  include_tasks: int-delete.yaml
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: Create"
+  include_tasks: int-create.yaml
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "INTEGRATIONS: Update"
+  include_tasks: int-update.yaml
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all

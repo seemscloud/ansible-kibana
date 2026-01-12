@@ -1,0 +1,45 @@
+---
+- name: "INTEGRATIONS: CREATE: Request"
+  register: int_created_resources
+  uri:
+    method: POST
+    url: "{{ kibana_endpoint }}/s/default/api/fleet/package_policies"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    timeout: 300
+    body: >-
+      {{
+        int_local_map[item]
+        | combine({
+            'id': item
+          })
+      }}
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+      kbn-xsrf: true
+  with_items:
+    - "{{ int_to_create }}"
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
+  async: 300
+  poll: 0
+
+- name: "INTEGRATIONS: CREATE: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ int_created_resources.results }}"
+  changed_when: item.changed | default(true)
+  tags:
+    - kibana-agent-policies-run
+    - kibana-agent-policies-debug
+    - kibana-run-all
+    - kibana-debug-all
