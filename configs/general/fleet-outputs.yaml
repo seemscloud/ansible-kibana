@@ -2,9 +2,9 @@
 kibana:
   fleet_outputs:
     default:
-      name: Default
-      is_default: true
-      is_default_monitoring: true
+      name: "DO NOT USE - Default"
+      is_default: false
+      is_default_monitoring: false
       type: elasticsearch
       hosts:
         - http://localhost:9200
@@ -16,7 +16,7 @@ kibana:
         certificate: ''
         certificate_authorities: [ ]
     fleet-default-output:
-      name: "Fleet Default Output (DO NOT USE)"
+      name: "DO NOT USE - Fleet Default Output"
       is_default: false
       is_default_monitoring: false
       type: elasticsearch
@@ -29,18 +29,48 @@ kibana:
       ssl:
         certificate: ''
         certificate_authorities: [ ]
-    kafka:
-      name: Kafka
+    elasticsearch:
+      name: "Ingest - Elasticsearch (Self)"
+      is_default: true
+      is_default_monitoring: true
       type: elasticsearch
       hosts:
-        - http://adsdsfafdasadf
-      is_default: false
-      is_default_monitoring: false
+        - https://general-es-ingest.prod-trainings.svc:9200
       preset: balanced
       config_yaml: ''
       ca_trusted_fingerprint: ''
-      proxy_id:
       write_to_logs_streams: false
       ssl:
         certificate: ''
         certificate_authorities: [ ]
+    kafka:
+      name: "Ingest - Kafka"
+      type: kafka
+      hosts:
+        - redpanda.prod-trainings.svc:9093
+      is_default: false
+      is_default_monitoring: false
+      config_yaml: ''
+      ssl:
+        verification_mode: none
+      proxy_id:
+      client_id: "Elastic"
+      version: "2.5.1"
+      compression: gzip
+      compression_level: 4
+      auth_type: user_pass
+      username: "elasticsearch"
+      sasl:
+        mechanism: SCRAM-SHA-256
+      partition: random
+      random:
+        group_events: 1
+      topic: "elastic"
+      headers:
+        - key: ""
+          value: ""
+      timeout: 30
+      broker_timeout: 30
+      required_acks: 1
+      secrets:
+        password: "31Elastic123"

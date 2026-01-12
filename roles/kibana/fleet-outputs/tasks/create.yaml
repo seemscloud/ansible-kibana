@@ -30,5 +30,20 @@
     - kibana-fleet-outputs-debug
     - kibana-run-all
     - kibana-debug-all
-  async: 30
+  async: 300
   poll: 0
+
+- name: "CREATE: Wait for Request"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result
+  until: job_result.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ created_resources.results }}"
+  changed_when: item.changed | default(true)
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all

@@ -2,16 +2,47 @@
 - name: "UPDATE: Debug"
   debug:
     msg: "{{ kibana.fleet_outputs[item] }}"
-  with_items:
-    - "{{ resources_to_update }}"
+  with_items: "{{ resources_to_update }}"
   tags:
     - kibana-fleet-outputs-run
     - kibana-fleet-outputs-debug
     - kibana-run-all
     - kibana-debug-all
 
-- name: "UPDATE: Request"
-  register: updated_resources
+- name: "UPDATE: Build ordered lists (defaults first)"
+  set_fact:
+    fo_make_default: >-
+      {%- set make = [] -%}
+      {%- set rest = [] -%}
+      {%- for n in resources_to_update -%}
+        {%- set cfg = kibana.fleet_outputs[n] -%}
+        {%- if cfg.is_default | default(false) or cfg.is_default_monitoring | default(false) -%}
+          {%- set _ = make.append(n) -%}
+        {%- else -%}
+          {%- set _ = rest.append(n) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ make }}
+    fo_not_default: >-
+      {%- set make = [] -%}
+      {%- set rest = [] -%}
+      {%- for n in resources_to_update -%}
+        {%- set cfg = kibana.fleet_outputs[n] -%}
+        {%- if cfg.is_default | default(false) or cfg.is_default_monitoring | default(false) -%}
+          {%- set _ = make.append(n) -%}
+        {%- else -%}
+          {%- set _ = rest.append(n) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ rest }}
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "UPDATE: Request (make default first)"
+  register: updated_resources_default
   uri:
     method: PUT
     url: "{{ kibana_endpoint }}/api/fleet/outputs/{{ item }}"
@@ -24,12 +55,68 @@
       Authorization: "ApiKey {{ kibana_details.api_key }}"
       kbn-xsrf: true
       x-elastic-internal-origin: Kibana
-  with_items:
-    - "{{ resources_to_update }}"
+  with_items: "{{ fo_make_default }}"
+  when: fo_make_default | length > 0
   tags:
     - kibana-fleet-outputs-run
     - kibana-fleet-outputs-debug
     - kibana-run-all
     - kibana-debug-all
-  async: 30
+  async: 300
   poll: 0
+
+- name: "UPDATE: Request (rest)"
+  register: updated_resources_rest
+  uri:
+    method: PUT
+    url: "{{ kibana_endpoint }}/api/fleet/outputs/{{ item }}"
+    status_code: [ 200 ]
+    body_format: json
+    return_content: no
+    validate_certs: no
+    body: "{{ kibana.fleet_outputs[item] }}"
+    headers:
+      Authorization: "ApiKey {{ kibana_details.api_key }}"
+      kbn-xsrf: true
+      x-elastic-internal-origin: Kibana
+  with_items: "{{ fo_not_default }}"
+  when: fo_not_default | length > 0
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all
+  async: 300
+  poll: 0
+
+- name: "UPDATE: Wait for Request (make default first)"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result_default
+  until: job_result_default.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ updated_resources_default.results | default([]) }}"
+  changed_when: item.changed | default(true)
+  when: updated_resources_default is defined
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all
+
+- name: "UPDATE: Wait for Request (rest)"
+  async_status:
+    jid: "{{ item.ansible_job_id }}"
+  register: job_result_rest
+  until: job_result_rest.finished
+  retries: 300
+  delay: 0
+  with_items: "{{ updated_resources_rest.results | default([]) }}"
+  changed_when: item.changed | default(true)
+  when: updated_resources_rest is defined
+  tags:
+    - kibana-fleet-outputs-run
+    - kibana-fleet-outputs-debug
+    - kibana-run-all
+    - kibana-debug-all

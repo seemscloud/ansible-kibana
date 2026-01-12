@@ -57,8 +57,9 @@
       {{ res | to_json }}
     current_dv_delete: >-
       {% set res = [] %}
+      {% set prefix = (current_space | replace('-', '_')) ~ '-' %}
       {% for rid in remote_ids %}
-        {% if rid not in expected_remote_ids_map.values() %}
+        {% if rid not in expected_remote_ids_map.values() and rid.startswith(prefix) %}
            {% set _ = res.append({'space_name': current_space, 'id': rid}) %}
         {% endif %}
       {% endfor %}

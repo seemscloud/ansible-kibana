@@ -30,6 +30,7 @@
   retries: 300
   delay: 0
   with_items: "{{ deleted_resources.results }}"
+  failed_when: job_result.status != 200
   changed_when: item.changed | default(true)
   tags:
     - kibana-data-views-run
