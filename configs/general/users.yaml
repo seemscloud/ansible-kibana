@@ -11,6 +11,42 @@ kibana:
     lab-admin-ccc:
       full_name: "Admin Ccc"
       roles: [ "lab-admin" ]
+    lab-admin-ddd:
+      full_name: "Admin Ddd"
+      roles: [ "lab-admin" ]
+    lab-admin-eee:
+      full_name: "Admin Eee"
+      roles: [ "lab-admin" ]
+    lab-admin-fff:
+      full_name: "Admin Fff"
+      roles: [ "lab-admin" ]
+    lab-admin-ggg:
+      full_name: "Admin Ggg"
+      roles: [ "lab-admin" ]
+    lab-admin-hhh:
+      full_name: "Admin Hhh"
+      roles: [ "lab-admin" ]
+    lab-admin-iii:
+      full_name: "Admin Iii"
+      roles: [ "lab-admin" ]
+    lab-admin-jjj:
+      full_name: "Admin Jjj"
+      roles: [ "lab-admin" ]
+    lab-admin-kkk:
+      full_name: "Admin Kkk"
+      roles: [ "lab-admin" ]
+    lab-admin-lll:
+      full_name: "Admin Lll"
+      roles: [ "lab-admin" ]
+    lab-admin-mmm:
+      full_name: "Admin Mmm"
+      roles: [ "lab-admin" ]
+    lab-admin-nnn:
+      full_name: "Admin Nnn"
+      roles: [ "lab-admin" ]
+    lab-admin-ooo:
+      full_name: "Admin Ooo"
+      roles: [ "lab-admin" ]
 
     lab-alpha:
       full_name: "Alice Walker"
